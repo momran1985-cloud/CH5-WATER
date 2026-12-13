@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة موهبة التفاعلية - وحدة خصائص الماء | أ. محمد عمران</title>
+    <!-- استدعاء Tailwind CSS للتصميم العصري المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خط Tajawal و Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        mawhiba: {
+                            dark: '#0f172a',
+                            navy: '#1e1b4b',
+                            teal: '#0d9488',
+                            cyan: '#06b6d4',
+                            purple: '#6d28d9',
+                            violet: '#7c3aed',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* تأثير التدرج العلمي */
+        .scientific-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #0f766e 100%);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+        }
+        /* تنسيقات الطباعة للشهادة */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-modal, #certificate-modal * {
+                visibility: visible;
+            }
+            #certificate-modal {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #printable-certificate {
+                box-shadow: none !important;
+                border: 8px double #1e1b4b !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #64748b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="scientific-gradient text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="bg-cyan-500/20 border border-cyan-400/40 p-2.5 rounded-xl backdrop-blur-sm">
+                    <i data-lucide="droplets" class="w-7 h-7 text-cyan-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">منصة موهبة التفاعلية للعلوم المتقدمة</h1>
+                    <p class="text-xs sm:text-sm text-cyan-200 font-medium">الصف الثالث المتوسط • وحدة خصائص الماء</p>
+                </div>
+            </div>
+
+            <!-- معلومات المشرف السريعة -->
+            <div class="flex items-center gap-3 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl backdrop-blur-md">
+                <div class="hidden sm:block text-left">
+                    <div class="text-xs text-cyan-200">إشراف مدرب موهبة</div>
+                    <div class="text-sm font-bold text-white">أ. محمد عمران</div>
+                </div>
+                <div class="h-8 w-[1px] bg-white/20 hidden sm:block"></div>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyPhone()" title="نسخ رقم الجوال" class="flex items-center gap-1.5 bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition shadow">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span dir="ltr">0563264267</span>
+                    </button>
+                    <a href="https://wa.me/966563264267" target="_blank" title="تواصل عبر واتساب" class="bg-emerald-600 hover:bg-emerald-500 p-1.5 rounded-lg text-white transition shadow">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- إشعار عائم (Toast Notification) بديل alert -->
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-cyan-500/40 flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400"></i>
+            <span id="toast-message" class="text-sm font-bold">تم النسخ بنجاح</span>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي الديناميكي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- ==================== 1. الشاشة الرئيسية (HOME VIEW) ==================== -->
+        <section id="home-view" class="space-y-8 animate-fadeIn">
+            
+            <!-- بطاقة الترحيب وإدخال اسم الطالب وبيانات المشرف -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="scientific-gradient p-6 sm:p-10 text-white relative overflow-hidden">
+                    <!-- زخرفة هندسية -->
+                    <div class="absolute -left-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-2xl"></div>
+                    <div class="absolute right-10 bottom-0 w-48 h-48 bg-purple-500/15 rounded-full blur-2xl"></div>
+
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="inline-flex items-center gap-2 bg-cyan-500/20 border border-cyan-400/30 px-3.5 py-1 rounded-full text-cyan-200 text-xs sm:text-sm font-bold">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>برنامج موهبة للعلوم والرياضيات المتقدم • مهارات التفكير العليا</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-4xl font-black leading-tight">
+                                استكشف أسرار <span class="text-cyan-300">الماء</span> بعمق علمي وتحليل نقدي
+                            </h2>
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                                منصة تقييم وتدريب ذكية مصممة خصيصاً لطلبة موهبة في الصف الثالث المتوسط؛ لقياس وتنمية مهارات <strong>التحليل، التقويم، تفسير البيانات، والتصميم التجريبي</strong> عبر مواقف علمية وتجريبية متقدمة مع تغذية راجعة فورية.
+                            </p>
+
+                            <!-- حقل إدخال اسم الطالب -->
+                            <div class="pt-2">
+                                <label for="student-name-input" class="block text-xs sm:text-sm font-bold text-cyan-200 mb-2">
+                                    اسم الطالب / الطالبة (يُطبع تلقائياً في شهادة الإنجاز):
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
+                                    <div class="relative flex-grow">
+                                        <i data-lucide="user-check" class="w-5 h-5 text-slate-400 absolute right-3.5 top-3.5"></i>
+                                        <input type="text" id="student-name-input" placeholder="أدخل اسمك الثلاثي هنا..." 
+                                            class="w-full pr-11 pl-4 py-3 rounded-xl bg-white text-slate-900 font-bold placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-cyan-400/50 shadow-inner">
+                                    </div>
+                                    <button onclick="saveStudentName()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl transition shadow-lg flex items-center justify-center gap-2 shrink-0">
+                                        <i data-lucide="save" class="w-4 h-4"></i>
+                                        <span>حفظ الاسم</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- بطاقة المشرف المميزة -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 space-y-4 shadow-2xl">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center text-white font-black text-2xl shadow-lg shrink-0">
+                                        م ع
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/50 px-2.5 py-0.5 rounded-md">إشراف وإعداد</span>
+                                        <h3 class="text-xl font-extrabold text-white mt-1">مدرب موهبة أ. محمد عمران</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200">برنامج موهبة للعلوم والرياضيات المتقدم</p>
+                                    </div>
+                                </div>
+                                <div class="border-t border-white/15 pt-4 flex flex-wrap items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2 text-sm text-cyan-200 font-bold">
+                                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                        <span dir="ltr">0563264267</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button onclick="copyPhone()" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg font-bold transition">
+                                            نسخ الرقم
+                                        </button>
+                                        <a href="https://wa.me/966563264267" target="_blank" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1.5 rounded-lg font-extrabold transition flex items-center gap-1">
+                                            <span>واتساب</span>
+                                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <!-- مؤشر الإنجاز الكلي -->
+                                <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+                                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                                        <span class="text-slate-300">نسبة الإنجاز الكلية في الوحدة</span>
+                                        <span id="overall-progress-text" class="text-cyan-300">0%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                        <div id="overall-progress-bar" class="bg-gradient-to-l from-cyan-400 to-purple-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- عنوان قسم المسارات -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="layers" class="w-6 h-6 text-purple-600"></i>
+                        <span>المسارات التدريبية والاختبارات التفاعلية</span>
+                    </h3>
+                    <p class="text-sm text-slate-600 mt-1">أكمل الأنشطة الثلاثة لتعزيز فهمك العميق، ثم اختبر جاهزيتك في الاختبار النهائي الشامل.</p>
+                </div>
+                <button onclick="confirmResetProgress()" class="self-start sm:self-auto text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>إعادة ضبط السجل</span>
+                </button>
+            </div>
+
+            <!-- شبكة بطاقات الأنشطة الأربعة -->
+            <div id="tracks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- يتم توليد البطاقات ديناميكياً عبر JS -->
+            </div>
+
+        </section>
+
+        <!-- ==================== 2. واجهة الاختبار التفاعلي (QUIZ VIEW) ==================== -->
+        <section id="quiz-view" class="hidden space-y-6">
+            
+            <!-- شريط معلومات الاختبار العلوي -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="exitQuiz()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="العودة للرئيسية">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <span id="quiz-badge-track" class="text-xs font-extrabold text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-md">النشاط الأول</span>
+                        <h2 id="quiz-title" class="text-base sm:text-xl font-extrabold text-slate-900 mt-0.5">عنوان النشاط</h2>
+                    </div>
+                </div>
+
+                <!-- المؤقت والعداد -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="flex items-center gap-2 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+                        <i data-lucide="clock" class="w-4 h-4 text-teal-600"></i>
+                        <span id="quiz-timer" class="font-mono font-extrabold text-slate-800 text-sm sm:text-base">00:00</span>
+                    </div>
+                    <div class="bg-cyan-50 border border-cyan-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-cyan-900">
+                        السؤال <span id="current-q-num">1</span> من <span id="total-q-num">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم المرئي للأسئلة -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+                    <span>تقدم الإجابة في الاختبار</span>
+                    <span id="quiz-progress-percent">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mb-3">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-l from-teal-500 to-purple-600 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+                <!-- أرقام الأسئلة السريعة -->
+                <div id="question-dots" class="flex flex-wrap gap-1.5 justify-center pt-1">
+                    <!-- أزرار التنقل السريع بين الأسئلة -->
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال والخيارات -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- شريط مستوى التفكير الأعلى -->
+                <div class="bg-slate-900 text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="brain-circuit" class="w-5 h-5 text-cyan-400"></i>
+                        <span class="text-xs sm:text-sm font-bold text-slate-300">المهارة المستهدفة:</span>
+                        <span id="question-skill-badge" class="bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold px-3 py-0.5 rounded-full">
+                            التحليل العلمي
+                        </span>
+                    </div>
+                    <span id="question-topic-tag" class="text-xs text-slate-400 font-medium">موضوع السؤال</span>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- نص السؤال أو السياق التجريبي -->
+                    <div id="question-context-box" class="hidden bg-indigo-50/70 border-r-4 border-indigo-600 p-4 rounded-xl text-slate-800 text-sm sm:text-base leading-relaxed">
+                        <!-- سياق أو بيانات الجدول/الرسم إن وجدت -->
+                    </div>
+
+                    <h3 id="question-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed">
+                        نص السؤال يظهر هنا...
+                    </h3>
+
+                    <!-- قائمة الخيارات الأربعة -->
+                    <div id="options-container" class="space-y-3.5">
+                        <!-- يتم توليد الخيارات أ، ب، ج، د عبر JS -->
+                    </div>
+
+                    <!-- صندوق التغذية الراجعة الفورية الذكية (Smart Feedback) -->
+                    <div id="smart-feedback-box" class="hidden rounded-2xl p-5 sm:p-6 border-2 transition-all duration-300 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div id="feedback-icon-wrapper" class="p-2 rounded-xl">
+                                <i id="feedback-icon" data-lucide="check-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 id="feedback-title" class="text-base sm:text-lg font-black">إجابة صحيحة! أحسنت يا مبدع</h4>
+                                <p class="text-xs font-bold opacity-80">التحليل العلمي والتفسير المعمق للإجابة:</p>
+                            </div>
+                        </div>
+                        <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed font-medium pt-1">
+                            هنا يظهر التفسير العلمي المفصل...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم السفلية -->
+                <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        <span>السؤال السابق</span>
+                    </button>
+
+                    <div class="flex items-center gap-3">
+                        <button id="next-btn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                            <span>السؤال التالي</span>
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+
+                        <button id="finish-btn" onclick="finishQuiz()" class="hidden px-6 py-2.5 rounded-xl font-extrabold text-white bg-gradient-to-l from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 transition shadow-lg flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                            <span>إنهاء وعرض النتيجة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. شاشة النتائج وتحليل الأداء (RESULTS VIEW) ==================== -->
+        <section id="results-view" class="hidden space-y-8">
+            
+            <!-- بطاقة النتيجة الرئيسية -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="scientific-gradient p-8 text-white text-center relative">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/15 border-2 border-cyan-300/50 mb-4 shadow-xl">
+                        <i data-lucide="trophy" class="w-10 h-10 text-amber-300"></i>
+                    </div>
+                    <h2 id="result-rank-title" class="text-2xl sm:text-3xl font-black text-white">موهوب متميز!</h2>
+                    <p id="result-track-name" class="text-cyan-200 font-bold mt-1">النشاط الأول: بعض خصائص الماء الغريبة</p>
+                    
+                    <!-- الإحصائيات الأربعة -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-8">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-cyan-200 font-bold">الدرجة المستحقة</div>
+                            <div id="result-score-fraction" class="text-2xl sm:text-3xl font-black text-white mt-1">9 / 10</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-cyan-200 font-bold">النسبة المئوية</div>
+                            <div id="result-percentage" class="text-2xl sm:text-3xl font-black text-amber-300 mt-1">90%</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-cyan-200 font-bold">الزمن المستغرق</div>
+                            <div id="result-time-spent" class="text-2xl sm:text-3xl font-black text-white mt-1 font-mono">04:15</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-cyan-200 font-bold">التقدير العام</div>
+                            <div id="result-grade-label" class="text-xl sm:text-2xl font-black text-emerald-300 mt-1">ممتاز</div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار الإجراءات -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+                        <button onclick="openCertificateModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                            <span>إصدار وطباعة شهادة الإنجاز</span>
+                        </button>
+                        <button onclick="retryCurrentQuiz()" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-5 py-3.5 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                            <span>إعادة الاختبار</span>
+                        </button>
+                        <button onclick="goHome()" class="bg-slate-900/60 hover:bg-slate-900 text-cyan-200 border border-cyan-500/30 font-bold px-5 py-3.5 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                            <span>العودة للأنشطة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- تحليل الأداء حسب مهارات التفكير العليا -->
+                <div class="p-6 sm:p-8 bg-slate-50 border-b border-slate-200">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-purple-600"></i>
+                        <span>التحليل التشخيصي لمهارات التفكير العليا</span>
+                    </h3>
+                    <div id="skills-breakdown-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- يتم توليد بطاقات تحليل المهارات ديناميكياً -->
+                    </div>
+                </div>
+
+                <!-- مراجعة الإجابات التفصيلية -->
+                <div class="p-6 sm:p-8 space-y-4">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="list-checks" class="w-6 h-6 text-teal-600"></i>
+                        <span>المراجعة العلمية الشاملة للأسئلة والإجابات</span>
+                    </h3>
+                    <div id="review-questions-list" class="space-y-4">
+                        <!-- يتم توليد قائمة المراجعة ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== نافذة شهادة الإنجاز القابلة للطباعة (CERTIFICATE MODAL) ==================== -->
+    <div id="certificate-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
+            <!-- شريط التحكم العلوي (يختفي عند الطباعة) -->
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 no-print">
+                <h3 class="font-extrabold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
+                    <span>معاينة شهادة الإنجاز المعتمدة</span>
+                </h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-xl text-sm flex items-center gap-2 shadow">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>طباعة / حفظ كـ PDF</span>
+                    </button>
+                    <button onclick="closeCertificateModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 p-2 rounded-xl transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- جسم الشهادة القابل للطباعة -->
+            <div id="printable-certificate" class="border-8 border-double border-indigo-950 rounded-2xl p-6 sm:p-10 bg-gradient-to-br from-slate-50 via-white to-cyan-50/40 relative overflow-hidden text-center">
+                <!-- زوايا زخرفية -->
+                <div class="absolute top-3 right-3 w-16 h-16 border-t-4 border-r-4 border-amber-500 rounded-tr-xl"></div>
+                <div class="absolute top-3 left-3 w-16 h-16 border-t-4 border-l-4 border-amber-500 rounded-tl-xl"></div>
+                <div class="absolute bottom-3 right-3 w-16 h-16 border-b-4 border-r-4 border-amber-500 rounded-br-xl"></div>
+                <div class="absolute bottom-3 left-3 w-16 h-16 border-b-4 border-l-4 border-amber-500 rounded-bl-xl"></div>
+
+                <div class="space-y-4 relative z-10">
+                    <div class="flex justify-center">
+                        <div class="bg-indigo-950 text-amber-300 px-5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide shadow">
+                            برنامج موهبة للعلوم والرياضيات المتقدم • الصف الثالث المتوسط
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl font-black text-indigo-950 pt-2">شهادة تميّز وإنجاز علمي</h1>
+                    <p class="text-slate-600 font-bold text-sm sm:text-base">تُمنح هذه الشهادة للطالب / الطالبة الموهوب(ة):</p>
+
+                    <div class="py-2">
+                        <div id="cert-student-name" class="text-2xl sm:text-4xl font-black text-teal-700 border-b-2 border-dashed border-slate-300 inline-block px-8 pb-2">
+                            طالب موهبة المبدع
+                        </div>
+                    </div>
+
+                    <p class="text-slate-700 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed font-medium">
+                        وذلك لاجتيازه بنجاح متطلبات التقييم التفاعلي لمهارات التفكير العليا (التحليل والتقويم العلمي) في:
+                        <br>
+                        <strong id="cert-track-title" class="text-indigo-900 text-lg sm:text-xl">وحدة خصائص الماء</strong>
+                        <br>
+                        محققاً درجة قدرها <span id="cert-score" class="font-black text-teal-700">10/10</span> بنسبة إنجاز <span id="cert-percent" class="font-black text-purple-700">100%</span>.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 mt-6 border-t border-slate-200 items-center">
+                        <div class="text-center">
+                            <div class="text-xs text-slate-500 font-bold">تاريخ الإصدار</div>
+                            <div id="cert-date" class="text-sm font-extrabold text-slate-800 mt-1">2026/12/13</div>
+                        </div>
+
+                        <div class="flex justify-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex flex-col items-center justify-center shadow-lg border-4 border-amber-200">
+                                <i data-lucide="award" class="w-8 h-8"></i>
+                                <span class="text-[10px] font-black mt-0.5">موهبة</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="text-xs text-slate-500 font-bold">إشراف مدرب موهبة</div>
+                            <div class="text-base font-black text-indigo-950 mt-0.5">أ. محمد عمران</div>
+                            <div class="text-xs font-bold text-teal-700" dir="ltr">0563264267</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 py-6 border-t border-slate-800 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <p class="text-sm font-bold text-white">منصة موهبة التفاعلية للعلوم والرياضيات المتقدم • وحدة خصائص الماء</p>
+                <p class="text-xs text-slate-400 mt-1">إعداد وإشراف: مدرب موهبة أ. محمد عمران | جوال: <span dir="ltr" class="text-cyan-400 font-bold">0563264267</span></p>
+            </div>
+            <div class="text-xs text-slate-400">
+                مصممة لقياس مهارات التفكير العليا (التحليل • التقويم • الاستنتاج العلمي)
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== المنطق البرمجي وبنك الأسئلة المتكامل ==================== -->
+    <script>
+        // قاعدة بيانات الأسئلة الشاملة المبنية بدقة على المنهج المرفق
+        const QUIZ_DATA = [
+            {
+                id: 'act1',
+                badge: 'النشاط الأول',
+                title: 'بعض خصائص الماء الغريبة وتأثير مبيمبا',
+                subtitle: 'السعة الحرارية، شذوذ الكثافة، الروابط الهيدروجينية، التبريد الفائق، وتأثير مبيمبا',
+                icon: 'snowflake',
+                color: 'from-cyan-600 to-blue-700',
+                questions: [
+                    {
+                        skill: 'التحليل العلمي',
+                        topic: 'التجربة (1): تمدد الماء عند التجمد',
+                        context: 'في التجربة (1)، ملأ طالب قارورة زجاجية رقيقة بالماء تماماً وأحكم إغلاقها ووضعها في كيس بلاستيكي داخل المجمدة طوال الليل.',
+                        question: 'أيّ التغيرات الجزيئية التالية يفسر بدقة سبب تحطم القارورة الزجاجية عند انخفاض درجة الحرارة إلى ما دون 0°س؟',
+                        options: [
+                            'تتقارب جزيئات الماء بشدة في الحالة الصلبة مما يولد ضغطاً داخلياً مركزاً نحو مركز القارورة يكسر الزجاج.',
+                            'تُكوّن جزيئات الماء شبكة بلورية سداسية مفتوحة بفعل الروابط الهيدروجينية، مما يزيد الحجم الكلي ويقلل الكثافة.',
+                            'تزداد الطاقة الحركية لجزيئات الماء المتجمدة فتصطدم بجدران القارورة الزجاجية بقوة تفوق معامل مرونتها.',
+                            'ينكمش الزجاج بمعدل أسرع بكثير من انكماش الجليد مما يؤدي إلى توليد إجهاد حراري يكسر القارورة فوراً.'
+                        ],
+                        correct: 1,
+                        explanation: 'عند تبريد الماء دون 4°س وحتى التجمد، تصطف الجزيئات في بنية بلورية سداسية مفتوحة بفعل الروابط الهيدروجينية، فتزداد المسافات البينية ويزداد الحجم بنحو 9% (تقل الكثافة)، فيضغط الجليد المتمدد على جدران القارورة المغلقة ويحطمها.'
+                    },
+                    {
+                        skill: 'الاستنتاج والتحليل',
+                        topic: 'التجربة (2): الكثافة والحالات الثلاث',
+                        context: 'في التجربة (2)، وُضع 400 سم³ ماء مع 400 سم³ زيت طهي في مخبار مدرج، ثم أُسقط مكعب ثلج ملون في المخبار ولوحظ بدقة أثناء انصهاره.',
+                        question: 'ما التسلسل الرأسي الدقيق للمواد الثلاث قبل الانصهار، وما المسار المتوقع للقطرات الملونة الناتجة عن انصهار مكعب الثلج؟',
+                        options: [
+                            'الزيت في الأعلى، الماء في الأسفل، ويستقر الثلج عند السطح الفاصل بينهما؛ وعند انصهاره تهبط القطرات الملونة عبر طبقة الماء إلى قاع المخبار.',
+                            'الماء في الأعلى، الزيت في الأسفل، ويطفو الثلج فوق الماء؛ وعند انصهاره تبقى القطرات الملونة عالقة في طبقة الزيت.',
+                            'الزيت في الأعلى، والثلج يطفو فوق سطح الزيت، وعند انصهاره تطفو القطرات الملونة على سطح الزيت.',
+                            'الزيت في الأعلى، الماء في الأسفل، ويغوص الثلج إلى القاع؛ وعند انصهاره تصعد القطرات الملونة للأعلى.'
+                        ],
+                        correct: 0,
+                        explanation: 'كثافة الماء السائل (≈1.0 جم/سم³) أعلى من كثافة الجليد (≈0.92 جم/سم³)، وكثافة الجليد أعلى من كثافة زيت الطهي (≈0.85 جم/سم³). لذا يغوص الثلج عبر الزيت ويطفو على سطح الماء (عند الحد الفاصل)، وعندما ينصهر يتحول إلى ماء بارد عالي الكثافة فيهبط في صورة تيارات ملونة نحو قاع المخبار.'
+                    },
+                    {
+                        skill: 'التحليل المقارن',
+                        topic: 'التجربتان (3 و 4): السعة الحرارية والتوصيل',
+                        context: 'في التجربتين (3 و 4)، لم ينفجر البالون المحتوي على ماء عند تقريب شمعة من قاعدته، ولم يحترق الكوب الورقي المملوء بالماء فوق موقد بنسن.',
+                        question: 'ما العامل الفيزيائي المشترك الذي منع وصول البالون والكوب الورقي إلى درجة الاحتراق أو الانصهار؟',
+                        options: [
+                            'الماء يعمل كعازل حراري تام يمنع انتقال الطاقة الحرارية من اللهب إلى جدار البالون أو الورق.',
+                            'السعة الحرارية النوعية العالية للماء تمكّنه من امتصاص كميات كبيرة من الحرارة عبر التوصيل دون ارتفاع كبير في درجة حرارته، فيبقي الجدار دون نقطة الاشتعال.',
+                            'الروابط الهيدروجينية تعكس الأشعة تحت الحمراء الصادرة من اللهب وتمنع امتصاصها.',
+                            'تبخر الماء السريع من السطح العلوي يستهلك كل طاقة اللهب في أقل من ثانية واحدة.'
+                        ],
+                        correct: 1,
+                        explanation: 'يمتلك الماء سعة حرارية نوعية مرتفعة جداً (4184 جول/كجم.°س)؛ لذا يمتص الطاقة الحرارية المنقولة عبر جدار البالون أو الكوب الورقي بكفاءة عالية مع ارتفاع طفيف في درجة حرارته، مما يحافظ على درجة حرارة الورق واللاتكس أقل من درجة اشتعالهما أو انصهارهما.'
+                    },
+                    {
+                        skill: 'تفسير البيانات',
+                        topic: 'نقطتا غليان وانصهار الماء والروابط الهيدروجينية',
+                        context: 'بمقارنة الرسم البياني لنقطتي انصهار وغليان هيدريدات المجموعة السادسة (H₂O, H₂S, H₂Se, H₂Te): نلاحظ انخفاض درجتي الغليان والانصهار من H₂Te إلى H₂S، ثم ارتفاعهما بشكل حاد وشاذ عند H₂O (0°س و 100°س).',
+                        question: 'أيّ الاستنتاجات العلمية التالية يفسر هذا الانحراف الحاد في المنحنى البياني عند جزيء الماء (H₂O)؟',
+                        options: [
+                            'الكتلة المولية لجزيء الماء أكبر من الكتلة المولية لمركب H₂Te مما يتطلب طاقة أكبر لتفكيكه.',
+                            'الروابط التساهمية داخل جزيء الماء (O-H) تنكسر عند الغليان، بينما لا تنكسر في بقية المركبات.',
+                            'وجود روابط هيدروجينية قوية بين جزيئات الماء القطبية تتطلب طاقة حرارية إضافية كبيرة للتغلب عليها مقارنة بقوى التجاذب الضعيفة في H₂S.',
+                            'جزيئات H₂S و H₂Se توجد في الحالة البلازمية عند درجة حرارة الغرفة فلا تحتاج إلى طاقة للغليان.'
+                        ],
+                        correct: 2,
+                        explanation: 'وفق التدرج في الكتلة المولية، كان يُتوقع أن يغلي الماء عند حوالي (-80°س) ويتجمد عند (-100°س). لكن الكهروسالبية العالية للأكسجين وصغر حجمه يُنشئان روابط هيدروجينية قوية بين جزيئات الماء، مما يتطلب طاقة حرارية عالية جداً لفصل الجزيئات أثناء الانصهار والغليان.'
+                    },
+                    {
+                        skill: 'التحليل والتقويم',
+                        topic: 'التبريد الفائق (Supercooling)',
+                        context: 'يوضح النص العلمي أن الماء النقي الخالي من الشوائب في وعاء أملس تماماً يمكن تبريده إلى ما دون 0°س دون أن يتجمد، وهو ما يُعرف بحالة "التبريد الفائق".',
+                        question: 'لماذا يُعد تجمد الماء عملية غير معاكسة تماماً لعملية انصهار الجليد من حيث الآلية الفيزيائية؟',
+                        options: [
+                            'لأن الانصهار يحدث عند ضغط جوي منخفض فقط، بينما التجمد يتطلب ضغطاً مرتفعاً.',
+                            'لأن الانصهار عملية ذات خطوة واحدة تحدث مباشرة عند 0°س بمجرد امتصاص الحرارة، بينما يتطلب التجمد تكوّن "أنوية بلورية" بمساعدة محفز (شوائب أو حركة أو سطح خشن).',
+                            'لأن الماء النقي يفقد روابطه الهيدروجينية أثناء التبريد الفائق فلا يستطيع تكوين بلورات.',
+                            'لأن الحرارة النوعية للماء فائق البرودة تساوي صفراً فلا يفقد حرارة للمحيط.'
+                        ],
+                        correct: 1,
+                        explanation: 'الانصهار عملية منظمة تبدأ مباشرة عند 0°س بتفكك الشبكة البلورية. أما التجمد فيتطلب ترتيب الجزيئات العشوائية في نواة بلورية أولية، وتحتاج هذه النواة إلى "محفز تنوّي" (شوائب، خدش في الوعاء، أو اهتزاز)؛ وفي غيابه يبقى الماء سائلاً فائق البرودة.'
+                    },
+                    {
+                        skill: 'التصميم التجريبي',
+                        topic: 'استقصاء التبريد الفائق',
+                        question: 'إذا أردت تصميم تجربة مخبرية لإظهار ظاهرة التبريد الفائق للماء بنجاح وبأعلى موثوقية، أيّ الإجراءات الآتية يُعد شرطاً حاسماً لنجاح التجربة؟',
+                        options: [
+                            'استخدام ماء صنبور غني بالأملاح المعدنية مع تحريكه المستمر بملعقة معدنية أثناء التبريد.',
+                            'استخدام ماء مقطر فائق النقاء في قارورة بلاستيكية ملساء تماماً، وتركها ساكنة دون أي اهتزاز أثناء التبريد.',
+                            'إضافة بلورات ثلج صغيرة إلى الماء المبرد عند درجة (-2°س) لتسريع التبريد الفائق.',
+                            'استخدام وعاء زجاجي مخدوش من الداخل لزيادة مساحة التلامس الحراري مع المجمدة.'
+                        ],
+                        correct: 1,
+                        explanation: 'لإحداث التبريد الفائق يجب استبعاد جميع محفزات التبلور (Nucleation sites)؛ وذلك باستخدام ماء مقطر خالٍ من الشوائب والغازات المذابة، ووعاء أملس الجدران، والحفاظ على السكون التام أثناء التبريد.'
+                    },
+                    {
+                        skill: 'التقويم العلمي',
+                        topic: 'تأثير مبيمبا (Mpemba Effect)',
+                        context: 'لاحظ الطالب التنزاني إراستو مبيمبا عام 1963م أن خليط المثلجات الساخن يتجمد أسرع من الخليط البارد في المجمدة نفسها، وهو ما أيده لاحقاً د. دينيس أوزبورن.',
+                        question: 'أيّ العبارات الآتية تمثل التقويم العلمي الأدق لحالة "تأثير مبيمبا" في الفيزياء المعاصرة؟',
+                        options: [
+                            'ظاهرة وهمية نتجت عن خطأ في قراءة موازين الحرارة القديمة ولا يمكن تكرارها مخبرياً.',
+                            'ظاهرة حقيقية مثبتة تجريبياً في ظروف محددة، لكن لا يزال العلماء مختلفين حول الآلية الوحيدة الحاسمة لها لتداخل عدة متغيرات يصعب عزلها.',
+                            'قانون فيزيائي مطلق ينص على أن أي سائل ساخن يتجمد دائماً أسرع من السائل البارد بغض النظر عن شكل الوعاء.',
+                            'ظاهرة تحدث فقط بسبب التفاعل الكيميائي بين السكر والحليب في خليط الآيسكريم.'
+                        ],
+                        correct: 1,
+                        explanation: 'كما ورد في النص العلمي، تأثير مبيمبا ظاهرة حقيقية رُصدت منذ عهد أرسطو وأثبتها مبيمبا وأوزبورن (1969م)، ولكن لا يوجد إجماع على فرضية واحدة منفردة لتفسيرها بسبب صعوبة عزل المتغيرات المتداخلة (التبخر، الحمل الحراري، الغازات المذابة، والتوصيل).'
+                    },
+                    {
+                        skill: 'التحليل والتقويم',
+                        topic: 'فرضيات تفسير تأثير مبيمبا',
+                        context: 'اقترح العلماء عدة فرضيات لتفسير تجمد الماء الساخن قبل البارد، منها: (1) التبخر وتقليل الكتلة، (2) تيارات الحمل الحراري والقمة الساخنة، (3) نقص الغازات المذابة.',
+                        question: 'إذا أُجريت تجربة تأثير مبيمبا داخل أوعية مغلقة بإحكام تمنع خروج البخار، واستمر تجمد الماء الدافئ أولاً؛ فأيّ الفرضيات يمكن استبعادها كسبب رئيس في هذه التجربة تحديداً؟',
+                        options: [
+                            'فرضية تيارات الحمل الحراري وتكوّن القمة الساخنة.',
+                            'فرضية نقص كتلة الماء نتيجة التبخر وحمل البخار للحرارة الكامنة.',
+                            'فرضية العزل الحراري الناتج عن تجمد سطح الماء البارد مبكراً.',
+                            'فرضية انصهار الجليد أسفل الوعاء الساخن وتحسن التوصيل الحراري.'
+                        ],
+                        correct: 1,
+                        explanation: 'في الأوعية المغلقة بإحكام، لا تتناقص كتلة الماء بالتبخر ولا يغادر البخار النظام؛ لذا فإن استمرار حدوث الظاهرة في أوعية مغلقة يُثبت أن التبخر ليس التفسير الوحيد أو الحاسم، وتبقى فرضيات الحمل الحراري والعزل الجليدي والتوصيل قائمة.'
+                    },
+                    {
+                        skill: 'تفسير المنحنيات البيانية',
+                        topic: 'منحنى التبريد والتبريد الفائق في تأثير مبيمبا',
+                        context: 'يُظهر الرسم البياني لتأثير مبيمبا منحنيين: أحمر (ماء ساخن) وأزرق (ماء بارد). يهبط كلا المنحنيين تحت الصفر السيليزي، لكن المنحنى الأحمر يرتد صاعداً إلى 0°س (نقطة التجمد) في زمن أقل من المنحنى الأزرق.',
+                        question: 'ماذا يمثل الهبوط المؤقت لكلا المنحنيين تحت خط الصفر السيليزي قبل أن يرتفعا ويستقرا عند 0°س؟',
+                        options: [
+                            'خطأ في معايرة جهاز قياس الحرارة عند درجات الحرارة السالبة.',
+                            'دخول الماء في حالة "التبريد الفائق" دون الصفر، ثم ارتفاع الحرارة فجأة إلى 0°س بسبب انطلاق حرارة التبلور الكامنة عند بدء التجمد.',
+                            'انصهار الجليد المتكون نتيجة امتصاص حرارة من جدران المجمدة.',
+                            'زيادة الضغط الجوي داخل المجمدة مما يرفع درجة تجمد الماء إلى الصفر.'
+                        ],
+                        correct: 1,
+                        explanation: 'يوضح المنحنى أن الماء البارد يصل لحالة تبريد فائق أعمق (ينخفض لدرجة حرارة أقل تحت الصفر قبل أن تتكون الأنوية البلورية)، بينما يبدأ الماء الساخن بالتبلور أبكر فتنطلق الطاقة الكامنة للانصهار رافعةً درجة حرارته إلى 0°س ليبدأ التجمد الكامل.'
+                    },
+                    {
+                        skill: 'التحليل التركيبي',
+                        topic: 'تأثير مادة الوعاء في تأثير مبيمبا',
+                        question: 'استخدم مبيمبا في تجربته الأصلية أوعية مصنوعة من الخشب. كيف تفسر العلاقة بين استخدام وعاء خشبي وآلية فقدان الحرارة في تجربته؟',
+                        options: [
+                            'الخشب موصل ممتاز للحرارة، فينقل حرارة الماء الساخن بسرعة فائقة إلى رف المجمدة.',
+                            'الخشب موصل رديء للحرارة، مما يقلل التوصيل عبر الجدران ويجعل التبخر والحمل الحراري من السطح المكشوف هما الآلية المهيمنة للتبريد.',
+                            'الخشب يمتص الماء الساخن كيميائياً فيقلل حجمه إلى النصف قبل أن يبرد.',
+                            'الخشب يمنع تكون تيارات الحمل الحراري داخل الماء الساخن فيتجمد فوراً.'
+                        ],
+                        correct: 1,
+                        explanation: 'لأن الخشب عازل حراري (موصل رديء)، يقل فقدان الحرارة بالتوصيل عبر القاع والجوانب، مما يعزز دور التبخر وتيارات الحمل الحراري عند السطح العلوي المكشوف للماء الساخن، وهو عامل جوهري في ظهور تأثير مبيمبا.'
+                    }
+                ]
+            },
+            {
+                id: 'act2',
+                badge: 'النشاط الثاني',
+                title: 'الماء والمناخ',
+                subtitle: 'تحليل البيانات المناخية، المناخ الساحلي والقاري، الرياح، التضاريس، والتيارات المحيطية',
+                icon: 'globe',
+                color: 'from-teal-600 to-emerald-700',
+                questions: [
+                    {
+                        skill: 'تفسير البيانات',
+                        topic: 'مقارنة الرسوم البيانية المناخية لمدينتين',
+                        context: 'في الرسم البياني الأول (المدى الحراري الشهري): تتراوح الحرارة العظمى بين 23°س شتاءً و41°س صيفاً، والصغرى بين 7°س و21°س (فارق يومي وسنوي كبير). بينما في الرسم الثاني: تتراوح الحرارة بين 45°س و79°فهرنهايت (مدى حراري ضيق ومعتدل طوال العام) مع ارتفاع الهطول في أكتوبر.',
+                        question: 'بناءً على الخصائص الحرارية للماء، ما الاستنتاج الجغرافي الأدق حول موقع المدينتين؟',
+                        options: [
+                            'المدينة الأولى ساحلية مطلة على محيط واسع، والمدينة الثانية صحراوية في عمق القارة.',
+                            'المدينة الأولى داخلية (قارية) بعيدة عن المسطحات المائية، والمدينة الثانية ساحلية تتأثر بالسعة الحرارية العالية للبحر.',
+                            'المدينة الأولى تقع عند القطب الشمالي، والمدينة الثانية تقع على خط الاستواء مباشرة.',
+                            'كلا المدينتين تقعان على قمة جبل مرتفع جداً في نصف الكرة الجنوبي.'
+                        ],
+                        correct: 1,
+                        explanation: 'اليابسة تسخن بسرعة صيفاً وتبرد بسرعة شتاءً، لذا تتميز المدن القارية الداخلية (الرسم الأول) بمدى حراري واسع وتطرف في درجات الحرارة. أما المدن الساحلية (الرسم الثاني) فتتمتع بمدى حراري ضيق ومعتدل لأن المحيط يمتص الحرارة صيفاً ويطلقها ببطء شتاءً.'
+                    },
+                    {
+                        skill: 'التحليل العلمي',
+                        topic: 'البعد عن البحر والسعة الحرارية للماء',
+                        question: 'لماذا تتشكل الغيوم بكثرة فوق المناطق الساحلية عند التقاء الهواء القادم من اليابسة بالهواء البحري، بينما يقل الهطول كلما توغلنا نحو مركز القارة؟',
+                        options: [
+                            'لأن الهواء القادم من البحر يفقد رطوبته بالتكاثف والهطول في المناطق الساحلية قبل أن يصل إلى عمق القارة فيصبح هواءً جافاً.',
+                            'لأن الجاذبية الأرضية في مراكز القارات تمنع صعود بخار الماء إلى طبقات الجو العليا.',
+                            'لأن السعة الحرارية لصخور القارات أعلى من السعة الحرارية لمياه المحيطات.',
+                            'لأن الرياح السائدة تتوقف تماماً عن الحركة بمجرد عبورها خط الساحل.'
+                        ],
+                        correct: 0,
+                        explanation: 'تتكثف الرطوبة القادمة من المحيط عند التقاء الكتل الهوائية الساحلية فتسقط أمطاراً غزيرة قرب السواحل؛ وبذلك يستنزف الهواء رطوبته قبل وصوله إلى وسط القارة، فتصبح المناطق الداخلية قارية حارة وجافة صيفاً وباردة شتاءً.'
+                    },
+                    {
+                        skill: 'الربط والتحليل',
+                        topic: 'القرب من خط الاستواء والرياح التجارية',
+                        context: 'تتعامد أشعة الشمس قرب خط الاستواء فيسخن الهواء ويتمدد وتقل كثافته، فيرتفع إلى الأعلى ويُزاح بواسطة هواء أبرد وأكثر كثافة قادم من خطوط العرض المجاورة.',
+                        question: 'كيف يؤثر دوران الأرض حول محورها في حركة هذه الكتل الهوائية الصاعدة والهابطة؟',
+                        options: [
+                            'يوقف حركة الهواء تماماً عند دائرة عرض 30° شمالاً وجنوباً.',
+                            'يسبب انحرافاً جانبياً لحركة الهواء لتنشأ الرياح السائدة والرياح التجارية التي تنقل الرطوبة والحرارة بين المحيطات والقارات.',
+                            'يجعل الهواء البارد يرتفع فوق الهواء الدافئ عند خط الاستواء.',
+                            'يعكس اتجاه دوران المحيطات كل 12 ساعة بانتظام.'
+                        ],
+                        correct: 1,
+                        explanation: 'التسخين الاستوائي يولد تيارات حمل صاعدة، ويؤدي دوران الأرض حول محورها (تأثير كوريوليس) إلى انحراف الهواء أفقياً، فتتكون الرياح السائدة والتجارية التي تنقل كتل الهواء الرطبة من المحيطات إلى اليابسة.'
+                    },
+                    {
+                        skill: 'التحليل الفيزيائي',
+                        topic: 'أثر التضاريس والارتفاع على المناخ',
+                        question: 'على الرغم من أن قمم الجبال العالية تكون أقرب مكانياً إلى الشمس مقارنة بمستوى سطح البحر، إلا أنها تغطى بالثلوج طوال العام. ما التفسير الفيزيائي الصحيح لذلك؟',
+                        options: [
+                            'لأن الصخور الجبلية تعكس 100% من أشعة الشمس ولا تمتص أي طاقة حرارية.',
+                            'لأن الهواء كلما ارتفعنا للأعلى يصبح أخف (أقل كثافة وضغطاً)، فتقل قدرته على امتصاص الحرارة والاحتفاظ بها فتنخفض درجة حرارته.',
+                            'لأن الجاذبية الأرضية تسحب جزيئات الهواء الساخن إلى الوديان وتترك البارد في الأعلى.',
+                            'لأن التيارات المحيطية الباردة تصعد مباشرة إلى قمم الجبال.'
+                        ],
+                        correct: 1,
+                        explanation: 'مع الارتفاع عن سطح البحر يقل الضغط الجوي وتتناقص كثافة جزيئات الهواء، وبما أن الهواء الرقيق يمتلك قدرة أقل على امتصاص الإشعاع الحراري والاحتفاظ به، تنخفض درجة الحرارة بمعدل ~6.5°س لكل كيلومتر ارتفاع، فتتكاثف الرطوبة وتتساقط ثلوجاً.'
+                    },
+                    {
+                        skill: 'التحليل الجغرافي والمناخي',
+                        topic: 'التيارات المحيطية والنقل الحراري',
+                        context: 'تُظهر خريطة التيارات المحيطية العالمية تيارات دافئة تتحرك من خط الاستواء نحو القطبين (مثل تيار الخليج)، وتيارات باردة تتحرك من القطبين نحو خط الاستواء (مثل تيار همبولت/بيرو وتيار كاليفورنيا).',
+                        question: 'ما الأثر المناخي المتوقع لمرور "تيار الخليج الدافئ" بالقرب من سواحل شمال غرب أوروبا مقارنة بمناطق تقع على نفس دائرة العرض في أمريكا الشمالية؟',
+                        options: [
+                            'يجعل شتاء شمال غرب أوروبا أكثر برودة وتجمداً بسبب زيادة التبخر.',
+                            'يدفئ الهواء فوق المحيط، وعندما تحمله الرياح السائدة نحو السواحل الأوروبية يجعل مناخها أكثر دفئاً واعتدالاً مما هو متوقع لدائرة عرضها.',
+                            'يمنع هطول الأمطار تماماً على السواحل الأوروبية ويحولها إلى صحراء جافة.',
+                            'يؤدي إلى انخفاض درجة حرارة مياه المحيط الأطلسي بمقدار 15°س.'
+                        ],
+                        correct: 1,
+                        explanation: 'التيارات المحيطية المتحركة من خط الاستواء تنقل كميات هائلة من الطاقة الحرارية نحو خطوط العرض العليا، فتدفئ الهواء الملامس لها وتلطف مناخ السواحل القريبة منها بشكل كبير.'
+                    },
+                    {
+                        skill: 'التقويم والاستنتاج',
+                        topic: 'التيارات المحيطية الباردة',
+                        question: 'كيف يؤثر مرور تيار محيطي بارد (مثل تيار همبولت/بيرو) بمحاذاة ساحل قاري على الكتل الهوائية فوقه؟',
+                        options: [
+                            'يسخن الهواء الملامس له بشدة ويسبب عواصف رعدية استوائية يومية.',
+                            'يبرد الهواء الواقع فوق سطح الماء، ويتدفق هذا الهواء البارد نحو المناطق الساحلية المجاورة فيخفض درجة حرارتها ويقلل الرطوبة الصاعدة.',
+                            'يزيد من ملوحة الهواء الساحلي فيرفع درجة غليان مياه الأمطار.',
+                            'يعكس اتجاه الرياح التجارية نحو القطب الجنوبي مباشرة.'
+                        ],
+                        correct: 1,
+                        explanation: 'تؤثر درجة حرارة سطح الماء مباشرة في الهواء الذي يعلوه؛ فالتيارات الباردة القادمة من المناطق القطبية تبرد الهواء فوقها، مما يخلق مناخاً ساحلياً أبرد وأقل أمطاراً في المناطق التي تمر بها.'
+                    },
+                    {
+                        skill: 'التحليل المتقدم',
+                        topic: 'ظاهرتا النينيو (El Niño) والنينيا (La Niña)',
+                        context: 'تُعد ظاهرتا النينيو والنينيا من أبرز التقلبات المناخية المرتبطة بتفاعل المحيط الهادئ الاستوائي مع الغلاف الجوي.',
+                        question: 'أيّ العبارات التالية تصف بدقة الفارق الجوهري بين ظاهرتي النينيو والنينيا وتأثيرهما على المناخ العالمي؟',
+                        options: [
+                            'النينيو هي تبريد غير اعتيادي لشرق المحيط الهادئ، والنينيا هي تجمد مياه خط الاستواء.',
+                            'النينيو ترتبط بارتفاع غير اعتيادي في درجة حرارة سطح مياه شرق ووسط المحيط الهادئ الاستوائي وضعف الرياح التجارية، بينما النينيا تمثل تبريداً غير اعتيادي لتلك المياه واشتداد الرياح التجارية.',
+                            'النينيو تحدث في المحيط المتجمد الشمالي فقط، بينما النينيا تحدث في البحر الأحمر.',
+                            'النينيو والنينيا ظاهرتان جيولوجيتان ناتجتان عن البراكين البحرية ولا علاقة لهما بحركة الرياح.'
+                        ],
+                        correct: 1,
+                        explanation: 'في ظاهرة النينيو، تضعف الرياح التجارية وتتجمع المياه الدافئة في شرق المحيط الهادئ الاستوائي مما يغير أنماط الهطول والجفاف عالمياً. أما النينيا فهي الطور المعاكس حيث تشتد الرياح التجارية وتصعد مياه عميقة باردة فتخفض حرارة سطح شرق المحيط الهادئ.'
+                    },
+                    {
+                        skill: 'تقويم الأدلة العلمية',
+                        topic: 'تفاعل عوامل المناخ',
+                        context: 'مدينتان (س) و (ص) تقعان على نفس دائرة العرض (30° شمالاً) وبنفس الارتفاع عن سطح البحر (50 متراً)، لكن المدينة (س) تقع على الساحل الغربي للقارة والمدينة (ص) تقع في وسط القارة.',
+                        question: 'إذا ادّعى باحث أن متوسط درجة الحرارة السنوي للمدينتين متطابق، فلماذا يُعد هذا المؤشر (المتوسط السنوي وحده) غير كافٍ لتقويم مناخ المدينتين؟',
+                        options: [
+                            'لأن المتوسط السنوي يخفي التطرف الحراري الكبير (المدى الحراري الواسع بين الصيف والشتاء) في المدينة القارية (ص) مقارنة بالاعتدال في المدينة الساحلية (س).',
+                            'لأن قياس درجات الحرارة في المدن الساحلية غير دقيق بسبب رطوبة الهواء.',
+                            'لأن دائرة العرض 30° شمالاً لا تتلقى أشعة الشمس في فصل الشتاء.',
+                            'لأن الارتفاع 50 متراً يجعل المدينة في نطاق المناخ الجبلي القطبي.'
+                        ],
+                        correct: 0,
+                        explanation: 'قد تتشابه مدينتان في المتوسط الحسابي السنوي للحرارة، لكن إحداهما تتراوح بين (45°س صيفاً و 5°س شتاءً) بمتوسط 25°س، والأخرى تتراوح بين (28°س و 22°س) بمتوسط 25°س! لذا يجب تحليل المدى الحراري العظمى والصغرى وليس المتوسط فقط.'
+                    },
+                    {
+                        skill: 'الاستنتاج البيئي',
+                        topic: 'دور المحيطات في التوازن الحراري للأرض',
+                        question: 'تُشير الدراسات إلى أن التغيرات الطفيفة في درجات حرارة التيارات المحيطية تُحدث آثاراً مناخية عالمية ضخمة. ما الخاصية الفيزيائية للماء التي تجعله "المخزن الحراري الأعظم" لكوكب الأرض؟',
+                        options: [
+                            'لونه الأزرق الذي يمتص جميع الأطوال الموجية للضوء دون انعكاس.',
+                            'سعته الحرارية النوعية العالية جداً وضخامة كتلته المائية التي تمكنه من تخزين ونقل كميات هائلة من الطاقة الحرارية ببطء.',
+                            'انخفاض درجة تجمد مياه البحار المالحة إلى (-50°س).',
+                            'قدرته على توصيل الكهرباء بين القطبين الشمالي والجنوبي.'
+                        ],
+                        correct: 1,
+                        explanation: 'بفضل السعة الحرارية النوعية الاستثنائية للماء واتساع مساحة المحيطات (أكثر من 70% من سطح الأرض)، تخزن المحيطات كميات هائلة من الحرارة وتنقلها عبر التيارات شمالاً وجنوباً، مما يمنع التطرف الحراري القاتل على كوكب الأرض.'
+                    },
+                    {
+                        skill: 'تفسير البيانات',
+                        topic: 'تحليل سلوك الهطول المطري',
+                        context: 'بالعودة إلى الرسم البياني الثاني في النشاط (الأعمدة الزرقاء تمثل الهطول بالملم)، نلاحظ أن الهطول يكون منخفضاً جداً بين مايو وأغسطس (أقل من 15 ملم)، ثم يقفز فجأة في شهر أكتوبر ليصل إلى 100 ملم.',
+                        question: 'ما التفسير المناخي الأرجح لهذا النمط من الهطول في هذه المدينة؟',
+                        options: [
+                            'المدينة تقع في إقليم مناخي موسمي أو انتقالي تتغير فيه اتجاهات الرياح السائدة الرطبة وتلتقي فيه الكتل الهوائية بقوة في فصل الخريف.',
+                            'المدينة لا تتعرض لأي تبخر طوال أشهر الصيف فلا تتكون فيها غيوم.',
+                            'الأعمدة الزرقاء في الرسم تمثل درجات الحرارة العظمى وليست الهطول.',
+                            'تتجمد السحب فوق المدينة من مايو إلى أغسطس فلا يسقط المطر إلا بعد ذوبانها في أكتوبر.'
+                        ],
+                        correct: 0,
+                        explanation: 'القفزة الحادة في كمية الهطول خلال شهر أكتوبر تعكس تغيراً موسمياً في مسار الرياح السائدة الرطبة القادمة من البحر أو التقاء جبهات هوائية دافئة ورطبة مع كتل باردة في بداية فصل الخريف.'
+                    }
+                ]
+            },
+            {
+                id: 'act3',
+                badge: 'النشاط الثالث',
+                title: 'التوتر السطحي والمنظفات (المؤثرات السطحية)',
+                subtitle: 'توازن القوى الجزيئية، تقويم التصميم التجريبي، قطبية الماء، وعمل المنظفات',
+                icon: 'sparkles',
+                color: 'from-purple-600 to-indigo-700',
+                questions: [
+                    {
+                        skill: 'التحليل الجزيئي',
+                        topic: 'طفو مشبك الورق الفولاذي والتوتر السطحي',
+                        context: 'تبلغ كثافة الفولاذ حوالي 7.8 جم/سم³ (أعلى بنحو 8 مرات من كثافة الماء)، ومع ذلك يطفو مشبك ورق فولاذي بلطف على سطح الماء دون أن يغوص.',
+                        question: 'كيف تفسر نظرية الجسيمات والروابط الهيدروجينية قدرة سطح الماء على حمل مشبك الفولاذ؟',
+                        options: [
+                            'تُحاط الجزيئات في عمق السائل بقوى تجاذب متوازنة من كل الجهات، بينما تفتقر جزيئات السطح لجزيئات فوقها فتتركز قوى التجاذب جانبياً وللأسفل مشكّلة غشاءً مرناً مشدوداً.',
+                            'تنخفض كثافة الماء عند السطح العلوي لتصبح أعلى من كثافة الفولاذ بفضل الضغط الجوي.',
+                            'يتفاعل الفولاذ كيميائياً مع الأكسجين في الماء فيولد فقاعات هيدروجين ترفعه للأعلى.',
+                            'قوى التنافر بين جزيئات الماء السطحية تدفع المشبك المعدني إلى الأعلى.'
+                        ],
+                        correct: 0,
+                        explanation: 'جزيئات الماء في الداخل تتجاذب بالتساوي في جميع الاتجاهات (محصلة القوى = صفر). أما جزيئات السطح فتنجذب بقوة نحو الجزيئات المجاورة لها على السطح ونحو الأسفل دون وجود قوى من الأعلى، مما يخلق توتراً سطحياً عالياً يعمل كغشاء مرن يتحمل وزن المشبك الخفيف.'
+                    },
+                    {
+                        skill: 'تقويم التصميم التجريبي',
+                        topic: 'تجربة قطرات الماء على العملة المعدنية',
+                        context: 'في تجربة استقصاء العلاقة بين التوتر السطحي ودرجة الحرارة، قام طالب بتقطير ماء عند 10°س على قطعة نقود معدنية وحساب عدد القطرات قبل أن ينسكب الماء، ثم كرر التجربة عند درجات حرارة أعلى وجمع نتائجه مع زملائه.',
+                        question: 'عند تقويم "ضبط المتغيرات" في هذه التجربة، أيّ العوامل التالية يُعد متغيراً دخيلاً خطيراً قد يُفسد موثوقية النتائج إذا لم يُضبط بدقة؟',
+                        options: [
+                            'لون الطاولة التي توضع عليها قطعة النقود المعدنية.',
+                            'تغيّر زاوية إمساك القطّارة، أو ارتفاع السقوط، أو اختلاف حجم القطرة الواحدة نتيجة اختلاف فتحة القطّارة أو سرعة الضغط عليها.',
+                            'استخدام ساعة إيقاف رقمية لقياس زمن سقوط القطرات.',
+                            'تسجيل النتائج في جدول بيانات قبل تمثيلها بيانياً.'
+                        ],
+                        correct: 1,
+                        explanation: 'لضمان صدق التجربة، يجب أن يكون المتغير المستقل الوحيد هو (درجة حرارة الماء)، والمتغير التابع هو (عدد القطرات/الحجم الكلي). تغير زاوية القطّارة أو ارتفاعها يُكسب القطرة طاقة حركة تحطم الغشاء السطحي مبكراً، كما أن اختلاف فتحة القطّارة يغير حجم القطرة الواحدة.'
+                    },
+                    {
+                        skill: 'تقويم واقتراح بدائل تجريبية',
+                        topic: 'تحسين دقة القياس في تجربة التوتر السطحي',
+                        question: 'إذا لاحظت تفاوتاً كبيراً في عدد القطرات بين الطلاب عند نفس درجة الحرارة بسبب اختلاف حجم القطرات اليدوية، ما الإجراء التجريبي البديل الأكثر دقة لتقويم التوتر السطحي؟',
+                        options: [
+                            'استخدام سحاحة مدرجة دقيقة أو ماصة ميكرومترية لقياس "الحجم الكلي بالملليلتر" الذي تتحمله العملة بدلاً من عدّ القطرات بالعين المجردة.',
+                            'استخدام عملات معدنية مختلفة القطر والمعدن في كل محاولة لزيادة التنوع.',
+                            'إضافة قطرة من الصابون السائل لتثبيت شكل قبة الماء فوق العملة.',
+                            'الاكتفاء بمحاولة واحدة فقط لكل درجة حرارة لتجنب تبرد الماء.'
+                        ],
+                        correct: 0,
+                        explanation: 'عدّ القطرات بالعين يعتمد على تساوي حجم كل قطرة وهذا صعب يدوياً؛ لذا فإن قياس الحجم الكلي للسائل (بالملليلتر) باستخدام سحاحة أو ماصة دقيقة مثبتة على حامل يزيل الخطأ البشري ويعطي قياساً كمياً موثوقاً.'
+                    },
+                    {
+                        skill: 'التحليل والاستنتاج',
+                        topic: 'أثر درجة الحرارة في التوتر السطحي',
+                        question: 'عند تمثيل البيانات الموثوقة للتجربة السابقة بيانياً (التوتر السطحي مقابل درجة الحرارة)، ما العلاقة المتوقعة وما تفسيرها الجزيئي؟',
+                        options: [
+                            'علاقة طردية؛ لأن ارتفاع الحرارة يزيد قوة الروابط الهيدروجينية بين الجزيئات.',
+                            'علاقة عكسية؛ لأن ارتفاع درجة الحرارة يزيد الطاقة الحركية للجزيئات فتضعف قوى التجاذب (الروابط الهيدروجينية) بينها ويقل التوتر السطحي.',
+                            'علاقة ثابتة؛ لأن التوتر السطحي خاصية لا تتأثر بتغير درجة الحرارة مطلقاً.',
+                            'علاقة متذبذبة ترتفع وتنخفض كل 5 درجات سيليزية.'
+                        ],
+                        correct: 1,
+                        explanation: 'بزيادة درجة الحرارة تزداد سرعة اهتزاز وحركة جزيئات الماء، مما يضعف الروابط الهيدروجينية المتماسكة على السطح، فينخفض التوتر السطحي وتقل قدرة السطح على حمل قطرات إضافية (وهذا يفسر أيضاً لماذا ينظف الماء الدافئ البقع أفضل من البارد).'
+                    },
+                    {
+                        skill: 'التحليل الكيميائي',
+                        topic: 'قطبية الماء وعملية الإذابة',
+                        context: 'يُعرف الماء بأنه "مذيب عام جيد" للمركبات الأيونية (مثل ملح الطعام NaCl) والمركبات القطبية (مثل السكر)، لكنه يعجز عن إذابة الزيوت والشحوم.',
+                        question: 'ما الخاصيتان البنيويتان اللتان تمنحان جزيء الماء هذه القدرة الفائقة على تفكيك وإحاطة دقائق المذاب القطبي والأيوني؟',
+                        options: [
+                            'كبر حجم جزيء الماء وشكله الخطي المتماثل تماماً.',
+                            'قطبية جزيء الماء (وجود طرف سالب جزئياً عند الأكسجين وطرفين موجبين جزئياً عند الهيدروجين) مع صغر حجمه النسبي الذي يسهل إحاطته بالأيونات.',
+                            'قدرة الماء على تحويل المركبات غير القطبية إلى أيونات موجبة وسالبة.',
+                            'وجود روابط أيونية قوية داخل جزيء الماء الواحد.'
+                        ],
+                        correct: 1,
+                        explanation: 'بفضل قطبية الماء وصغر حجم جزيئاته، تنجذب الأقطاب السالبة لجزيئات الماء (O) نحو الأيونات الموجبة للمذاب، وتنجذب الأقطاب الموجبة (H) نحو الأيونات السالبة، فتحيط بها وتفكك الشبكة البلورية للمذاب وتذيبه.'
+                    },
+                    {
+                        skill: 'التحليل البنيوي',
+                        topic: 'تركيب المؤثرات السطحية (المنظفات)',
+                        context: 'تحتوي المنظفات على جزيئات تُسمى "المؤثرات السطحية" (Surfactants) تتميز بتركيب مزدوج يتيح لها التفاعل مع سطحين متنافرين مثل الماء والزيت.',
+                        question: 'كيف تصطف جزيئات المؤثرات السطحية عند غمر بقعة دهنية في ماء يحتوي على منظف ورجّها؟',
+                        options: [
+                            'يرتبط الرأس المحب للماء (Hydrophilic) بالدهون، بينما يمتد الذيل الكاره للماء (Hydrophobic) نحو جزيئات الماء.',
+                            'ينغرس الذيل الكاره للماء (Hydrophobic) داخل البقعة الدهنية، بينما يتجه الرأس المحب للماء (Hydrophilic) نحو الخارج منجذباً للماء، فتتشكل كرات عالقة (مذيلات) يسهل شطفها.',
+                            'تتحلل جزيئات المنظف إلى غازات تطرد الدهون خارج الوعاء.',
+                            'تُكوّن جزيئات المنظف طبقة صلبة تغلف الدهون وتلصقها بألياف القماش.'
+                        ],
+                        correct: 1,
+                        explanation: 'جزيء المؤثر السطحي ثنائي الألفة: ذيله الهيدروكربوني كاره للماء ومحب للدهون فينغرس في البقعة الدهنية، ورأسه القطبي محب للماء فينجذب لجزيئات الماء المحيطة، ومع الرج تتكون كرات دقيقة عالقة (Micelles) تُشطف بسهولة مع الماء.'
+                    },
+                    {
+                        skill: 'التطبيق والاستنتاج',
+                        topic: 'أثر المنظفات في التوتر السطحي للماء',
+                        question: 'ماذا يحدث لمشبك الورق الفولاذي الطافي على سطح الماء النقي بمجرد إضافة قطرة واحدة من سائل التنظيف إلى طرف الوعاء، ولماذا؟',
+                        options: [
+                            'يرتفع المشبك للأعلى لأن الصابون يزيد كثافة الماء.',
+                            'يغوص المشبك فوراً إلى القاع لأن جزيئات المؤثرات السطحية تتخلل جزيئات الماء السطحية وتُضعف قوى التجاذب (الروابط الهيدروجينية) بينها، فينهار التوتر السطحي.',
+                            'يتحرك المشبك في دوائر مستمرة دون أن يغوص.',
+                            'يذوب المشبك الفولاذي في محلول المنظف.'
+                        ],
+                        correct: 1,
+                        explanation: 'تعمل المؤثرات السطحية على كسر تماسك جزيئات الماء عند السطح وتقليل التوتر السطحي بشكل حاد؛ وبمجرد انخفاض التوتر السطحي، يفقد الغشاء السطحي قدرته على حمل المشبك الأعلى كثافة فيغوص فوراً.'
+                    },
+                    {
+                        skill: 'التقويم البيولوجي',
+                        topic: 'فوائد التوتر السطحي للكائنات الحية',
+                        question: 'أيّ الظواهر الحيوية التالية تعتمد بشكل مباشر على خاصية التوتر السطحي العالي للماء في الطبيعة؟',
+                        options: [
+                            'قدرة حشرة "متزلج الماء" (Water Strider) على السير والانزلاق فوق سطح البرك دون أن تغرق، إضافة إلى دورها مع الخاصية الشعرية في صعود الماء في أوعية النباتات.',
+                            'تنفس الأسماك للأكسجين الذائب عبر الخياشيم في أعماق المحيطات.',
+                            'هضم الدهون في المعدة بواسطة حمض الهيدروكلوريك.',
+                            'تخزين الطاقة في جزيئات ATP داخل الميتوكوندريا.'
+                        ],
+                        correct: 0,
+                        explanation: 'تستفيد الحشرات المائية مثل متزلج الماء من التوتر السطحي العالي للماء للسير فوق سطحه، كما يسهم التوتر السطحي وقوى التماسك والتلاصق في صعود العصارة المائية في أنسجة الخشب بالنباتات.'
+                    },
+                    {
+                        skill: 'التحليل المقارن',
+                        topic: 'الماء والزيت كطبقتين منفصلتين',
+                        context: 'يشير النص العلمي إلى أن الماء والزيت لا يمتزجان بل يكوّنان طبقتين منفصلتين (الزيت فوق الماء)، ولكل منهما توتر سطحي يمنع تداخلهما التلقائي.',
+                        question: 'لماذا لا تستطيع جزيئات الماء اختراق طبقة الزيت وإذابتها رغم أن جزيئات الماء قطبية وقوية التجاذب؟',
+                        options: [
+                            'لأن جزيئات الزيت غير قطبية، فالتجاذب القوي بين جزيئات الماء القطبية وبعضها البعض (عبر الروابط الهيدروجينية) يطرد جزيئات الزيت خارجها بدلاً من الارتباط بها.',
+                            'لأن جزيئات الزيت أكبر حجماً من جزيئات الماء بمليون مرة.',
+                            'لأن الزيت يتجمد عند ملامسته للماء.',
+                            'لأن الماء مادة حمضية والزيت مادة قاعدية يتنافران كهربائياً.'
+                        ],
+                        correct: 0,
+                        explanation: 'القاعدة الكيميائية هي "الشبيه يذيب الشبيه". جزيئات الماء تترابط بروابط هيدروجينية قوية فيما بينها، ولأن الزيت غير قطبي ولا يستطيع تكوين روابط هيدروجينية مع الماء، فإن جزيئات الماء تتجمع معاً وتدفع الزيت غير القطبي بعيداً عنها.'
+                    },
+                    {
+                        skill: 'تقويم الاستقصاء العلمي',
+                        topic: 'تصميم تجربة مقارنة المنظفات',
+                        context: 'طلب المعلم من مجموعة طلاب تصميم تجربة عملية للمقارنة بين فعالية ثلاثة أنواع مختلفة من سوائل تنظيف الصحون في إزالة البقع الدهنية.',
+                        question: 'أيّ معايير التصميم التالية يجعل المقارنة بين المنظفات الثلاثة "عادلة وعلمية" (Fair Test)؟',
+                        options: [
+                            'استخدام كميات متساوية من كل منظف (تركيز موحد)، ونفس نوع وحجم البقعة الدهنية، ونفس درجة حرارة الماء، ونفس زمن وشدة الرجّ في جميع المحاولات.',
+                            'استخدام ماء ساخن مع المنظف الأول، وماء بارد مع المنظف الثاني، وماء مالح مع المنظف الثالث.',
+                            'وضع كمية مضاعفة من المنظف الأغلى ثمناً للتأكد من جودته.',
+                            'الاكتفاء بقراءة المكونات المكتوبة على العبوة دون إجراء تجربة عملية.'
+                        ],
+                        correct: 0,
+                        explanation: 'في أي تجربة مقارنة علمية (Fair Test)، يجب تثبيت جميع المتغيرات الضابطة (الحجم، التركيز، درجة الحرارة، نوع الدهن، مدة التحريك) وتغيير نوع المنظف فقط لقياس أثره الحقيقي بموضوعية.'
+                    }
+                ]
+            },
+            {
+                id: 'final',
+                badge: 'الاختبار النهائي الشامل',
+                title: 'الاختبار الشامل لوحدة خصائص الماء (موهبة)',
+                subtitle: '16 سؤالاً تكاملياً يقيس التحليل والتقويم والربط بين الأنشطة الثلاثة في مواقف متقدمة',
+                icon: 'award',
+                color: 'from-amber-600 via-purple-700 to-indigo-900',
+                questions: [
+                    {
+                        skill: 'الربط والتكامل العلمي',
+                        topic: 'شذوذ كثافة الماء والحياة المائية',
+                        question: 'لو كان الماء يسلك سلوك بقية السوائل بحيث تزداد كثافته باستمرار عند تجمده (فيغوص الجليد إلى القاع بدلاً من أن يطفو)، فما النتيجة البيئية الحتمية على البحيرات والمحيطات القطبية؟',
+                        options: [
+                            'تتجمد المسطحات المائية من القاع إلى السطح تدريجياً حتى تتحول إلى كتل جليدية صلبة، مما يقضي على الحياة المائية ويعطل التيارات المحيطية.',
+                            'يرتفع منسوب المياه في المحيطات بمقدار 50 متراً كل شتاء.',
+                            'تزداد درجة حرارة مياه القاع إلى 50°س بسبب الضغط.',
+                            'تتبخر البحيرات بالكامل في فصل الشتاء.'
+                        ],
+                        correct: 0,
+                        explanation: 'طفو الجليد على السطح (بسبب انخفاض كثافته) يعمل كطبقة عازلة تحفظ الماء السائل تحته عند 4°س، مما يبقي الكائنات البحرية حية. لو غاص الجليد لتجمدت البحار بالكامل من الأسفل للأعلى.'
+                    },
+                    {
+                        skill: 'التحليل البياني المتقدم',
+                        topic: 'مقارنة السعة الحرارية للماء واليابسة',
+                        context: 'عُرّضت كتلتان متساويتان (1 كجم) من الماء النقي والرمل الجاف لنفس مصدر التسخين الحراري لمدة 10 دقائق، فارتفعت حرارة الرمل بمقدار 25°س بينما ارتفعت حرارة الماء بمقدار 5°س فقط.',
+                        question: 'ما النسبة التقريبية للسعة الحرارية النوعية للماء إلى السعة الحرارية النوعية للرمل بناءً على هذه البيانات، وكيف ينعكس ذلك على نسيم البر والبحر؟',
+                        options: [
+                            'السعة الحرارية للماء تعادل 5 أضعاف الرمل؛ لذا يسخن البر نهاراً أسرع من البحر فيرتفع هواؤه ويحل محله هواء البحر البارد (نسيم البحر).',
+                            'السعة الحرارية للرمل تعادل 5 أضعاف الماء؛ لذا يبرد البحر نهاراً ويسخن ليلاً.',
+                            'السعة الحرارية للمادتين متساوية، لكن الرمل يمتص ضوءاً أكثر.',
+                            'الماء يفقد حرارته أسرع من الرمل بمقدار 5 أضعاف.'
+                        ],
+                        correct: 0,
+                        explanation: 'بما أن ΔT للرمل (25°س) تساوي 5 أضعاف ΔT للماء (5°س) لنفس كمية الحرارة والكتلة، فإن السعة الحرارية النوعية للماء تساوي 5 أضعاف الرمل. وهذا التباين يولد نسيم البحر نهاراً ونسيم البر ليلاً.'
+                    },
+                    {
+                        skill: 'التقويم العلمي',
+                        topic: 'تأثير مبيمبا والقمة الساخنة',
+                        context: 'عند تبريد ماء دافئ (فوق 4°س)، تزداد كثافة الطبقة السطحية المبردة فتهبط للأسفل، ويصعد الماء الأدفأ الأقل كثافة إلى السطح (ظاهرة القمة الساخنة).',
+                        question: 'كيف تُسرّع ظاهرة "القمة الساخنة" من معدل فقدان الحرارة في الماء الدافئ مقارنة بالماء البارد (تحت 4°س)؟',
+                        options: [
+                            'لأن بقاء السطح دافئاً يحافظ على فارق درجة حرارة كبير مع هواء المجمدة البارد، فيستمر تدفق الحرارة للخارج بمعدل أسرع وفق قوانين التبريد.',
+                            'لأن الماء الدافئ في القمة يتحول مباشرة إلى ثلج جاف دون المرور بالحالة السائلة.',
+                            'لأن الماء البارد تحت 4°س تزداد كثافته عند السطح فيهبط للأسفل بسرعة أكبر.',
+                            'لأن القمة الساخنة تمنع تيارات الحمل الحراري من الحركة داخل الوعاء.'
+                        ],
+                        correct: 0,
+                        explanation: 'معدل فقدان الحرارة يتناسب طردياً مع الفرق في درجة الحرارة بين السطح والوسط المحيط. تيارات الحمل تبقي سطح الماء الدافئ ساخناً فيفقد الحرارة بسرعة، بينما في الماء البارد (أقل من 4°س) تقل كثافته فيبقى بارداً على السطح ويعزل العمق الأدفأ تحته.'
+                    },
+                    {
+                        skill: 'التحليل الكيميائي',
+                        topic: 'مقارنة H₂O و H₂S',
+                        question: 'يُعد كبريتيد الهيدروجين (H₂S) غازاً ساماً في درجة حرارة الغرفة (يغلي عند -60°س)، بينما الماء (H₂O) سائل ضروري للحياة (يغلي عند 100°س) رغم تشابه صيغتهما الكيميائية. ما السبب الجوهري؟',
+                        options: [
+                            'ذرة الأكسجين أصغر حجماً وأعلى كهروسالبية من ذرة الكبريت، مما يسمح بتكوين روابط هيدروجينية قوية بين جزيئات الماء تفتقر إليها جزيئات H₂S.',
+                            'الكتلة الجزيئية للماء أكبر من الكتلة الجزيئية لكبريتيد الهيدروجين.',
+                            'جزيء H₂S أيوني بينما جزيء الماء تساهمي غير قطبي.',
+                            'روابط الهيدروجين في H₂S أقوى من الروابط التساهمية.'
+                        ],
+                        correct: 0,
+                        explanation: 'الكهروسالبية العالية للأكسجين تجعل رابطة O-H شديدة القطبية، مما يولّد روابط هيدروجينية بينية قوية ترفع درجة غليان الماء بنحو 160°س فوق H₂S.'
+                    },
+                    {
+                        skill: 'التصميم التجريبي والتقويم',
+                        topic: 'التجربة (4): الكوب الورقي وموقد بنسن',
+                        context: 'في التجربة (4)، أوصت التعليمات بضبط موقد بنسن على شعلة صغيرة وتركيزها نحو قاعدة الكوب المملوء بالماء، والحرص على ألا تصل الشعلة إلى حافة الكوب فوق مستوى الماء.',
+                        question: 'ماذا سيحدث لو ارتفعت ألسنة اللهب لتلامس الجزء العلوي الفارغ من الكوب الورقي (فوق سطح الماء)، وما التفسير العلمي؟',
+                        options: [
+                            'سيحترق الجزء العلوي من الورق فوراً؛ لعدم وجود ماء ملامس له يمتص الحرارة المنقولة، ولأن الهواء داخل الكوب موصل رديء جداً للحرارة.',
+                            'لن يحترق الورق لأن بخار الماء المتصاعد يطفئ لهب موقد بنسن.',
+                            'سينصهر الكوب الورقي ويتحول إلى سائل شفاف.',
+                            'سيتجمد الماء في أسفل الكوب بسبب صعود الحرارة للأعلى.'
+                        ],
+                        correct: 0,
+                        explanation: 'الجزء الملامس للماء محمي لأن الماء يمتص الحرارة بسرعة بسعته الحرارية العالية. أما الجزء العلوي الفارغ فيلامس الهواء (موصل رديء للحرارة)، فتتراكم الحرارة في ألياف الورق وتصل لنقطة الاشتعال فوراً.'
+                    },
+                    {
+                        skill: 'تفسير البيانات المناخية',
+                        topic: 'أثر التيارات المحيطية على المدن الساحلية',
+                        context: 'تقع مدينتان ساحليتان على خط عرض واحد؛ المدينة (أ) يمر بقربها تيار محيطي دافئ، والمدينة (ب) يمر بقربها تيار محيطي بارد.',
+                        question: 'أيّ التوقعات المناخية التالية يصف الفارق بين المدينتين (أ) و (ب) بدقة؟',
+                        options: [
+                            'المدينة (أ) أكثر دفئاً ورطوبة وأغزر أمطاراً، بينما المدينة (ب) أبرد وأكثر استقراراً وجفافاً نسبياً.',
+                            'المدينة (ب) أكثر حرارة ورطوبة من المدينة (أ) طوال العام.',
+                            'لا يوجد أي فرق مناخي لأن التيارات البحرية لا تؤثر في الهواء فوق اليابسة.',
+                            'المدينة (أ) تتجمد موانئها شتاءً بينما تبقى موانئ المدينة (ب) دافئة.'
+                        ],
+                        correct: 0,
+                        explanation: 'التيارات الدافئة تدفئ الهواء فوقها وتزيد من تبخر الماء وتشبع الهواء بالرطوبة فتزداد الأمطار، بينما تبرد التيارات الباردة الهواء الساحلي وتقلل التبخر وتكوّن السحب الممطرة.'
+                    },
+                    {
+                        skill: 'التحليل الجزيئي',
+                        topic: 'التوتر السطحي والمذيلات في التنظيف',
+                        question: 'لماذا تفشل عملية غسل الملابس الملوثة بالشحوم باستخدام الماء النقي الساخن وحده دون إضافة منظف (مؤثر سطحي)، رغم أن الماء الساخن يقلل التوتر السطحي قليلاً؟',
+                        options: [
+                            'لأن الماء يبقى قطبياً والشحوم غير قطبية؛ فلا تتكون روابط بينهما بدون جزيئات المؤثرات السطحية التي تمتلك رأساً قطبياً وذيلاً غير قطبي يربط بينهما.',
+                            'لأن الماء الساخن يثبت الشحوم داخل أنسجة القطن كيميائياً.',
+                            'لأن الشحوم تذوب فقط في الماء المتجمد عند 0°س.',
+                            'لأن الماء النقي يفتقر إلى ذرات الهيدروجين اللازمة لتفكيك الدهون.'
+                        ],
+                        correct: 0,
+                        explanation: 'رغم أن تسخين الماء يقلل توتره السطحي ويساعد في تليين الدهون، إلا أن إذابة الدهن غير القطبي وتشتيته في الماء القطبي تتطلب جسراً جزيئياً وهو جزيء المؤثر السطحي (ذيل كاره للماء + رأس محب للماء).'
+                    },
+                    {
+                        skill: 'التحليل الفيزيائي',
+                        topic: 'البخار المرئي وغير المرئي',
+                        context: 'يوضح النص العلمي في النشاط الأول أن بخار الماء الحقيقي غاز غير مرئي، لكننا نرى سحابة بيضاء عند الزفير في يوم بارد أو فوق إبريق يغلي.',
+                        question: 'ما الطبيعة الفيزيائية الدقيقة للسحابة البيضاء التي نراها فوق إبريق الماء المغلي؟',
+                        options: [
+                            'قطرات مجهرية سائلة من الماء نتجت عن تكاثف بخار الماء الغازي غير المرئي عند ملامسته للهواء الأبْرد.',
+                            'غاز الهيدروجين الناتج عن تفكك جزيئات الماء بالحرارة.',
+                            'بلورات ثلج صلبة تتكون مباشرة عند درجة 100°س.',
+                            'غاز الأكسجين المذاب الذي يخرج من الماء عند الغليان.'
+                        ],
+                        correct: 0,
+                        explanation: 'بخار الماء في الحالة الغازية شفاف تماماً وغير مرئي؛ وما نراه بالعين المجردة (السحب، الضباب، بخار الزفير) هو في الحقيقة ملايين القطيرات الدقيقة من الماء السائل المتكاثف.'
+                    },
+                    {
+                        skill: 'التقويم التجريبي',
+                        topic: 'التبريد الفائق والبلورات الجليدية الغريبة',
+                        context: 'عند تجميد ماء مقطر نقي جداً في قوالب مكعبات الثلج، يلاحظ أحياناً ظهور نتوءات أو بروزات جليدية غريبة ترتفع فوق سطح المكعب.',
+                        question: 'ما التفسير العلمي لتكوّن هذه البروزات الجليدية أثناء تجمد الماء النقي؟',
+                        options: [
+                            'يتجمد السطح الخارجي والمحيط أولاً، وعندما يتجمد الماء السائل المحصور في المركز يتمدد حجمه فيدفع الماء السائل المتبقي عبر أضعف نقطة في القشرة السطحية ليتجمد على شكل بروز.',
+                            'تسبب الجاذبية الأرضية سحب الجليد نحو الأعلى عكس اتجاه الوزن.',
+                            'تتفاعل الشوائب المعدنية مع الهواء فتنتج رغوة صلبة.',
+                            'يحدث انكماش شديد في مركز المكعب فيسحب الجوانب للداخل.'
+                        ],
+                        correct: 0,
+                        explanation: 'لأن الماء يتمدد عند التجمد، فإن تجمد الحواف الخارجية أولاً يحبس سائلاً في الداخل؛ وعند تجمد هذا القلب السائل يتمدد ويضغط بقوة دافعاً آخر قطرات سائلة عبر ثقب في السطح لتتجمد عمودياً كإبرة جليدية.'
+                    },
+                    {
+                        skill: 'الربط المناخي',
+                        topic: 'تأثير التضاريس والرياح السائدة',
+                        context: 'تهب رياح سائدة محملة ببخار الماء من المحيط نحو سلسلة جبلية ساحلية مرتفعة.',
+                        question: 'قارن بين المناخ المتوقع على السفح الجبلي المواجه للرياح البحرية والسفح الخلفي (ظل المطر) الواقع خلف الجبل:',
+                        options: [
+                            'السفح المواجه للرياح يشهد تبريداً وتكاثفاً وهطولاً غزيراً، بينما يهبط الهواء على السفح الخلفي جافاً ودافئاً مسبباً مناخاً صحراوياً أو شبه جاف.',
+                            'السفح الخلفي يكون أغزر أمطاراً وأكثر برودة من السفح المواجه للمحيط.',
+                            'كلا السفحين يتلقيان نفس كمية الأمطار بالضبط.',
+                            'تتوقف الرياح عن الحركة تماماً ولا تعبر قمة الجبل أبداً.'
+                        ],
+                        correct: 0,
+                        explanation: 'عندما تصطدم الرياح الرطبة بالجبل ترتفع للأعلى فتبرد وتتكثف رطوبتها وتهطل أمطاراً غزيرة على الجانب المواجه للبحر، ثم يعبر الهواء القمة جافاً ويهبط على الجانب الآخر مسبباً ظاهرة "ظل المطر".'
+                    },
+                    {
+                        skill: 'التحليل التجريبي',
+                        topic: 'التجربة (3): بالون الهواء مقابل بالون الماء',
+                        question: 'في التجربة (3)، نفخ الطالب بالونين إلى الحجم نفسه؛ الأول بالهواء فقط، والثاني بـ 100 سم³ ماء مع الهواء. لماذا انفجر بالون الهواء خلال ثوانٍ عند تقريب الشمعة؟',
+                        options: [
+                            'لأن السعة الحرارية للهواء منخفضة وتوصيله الحراري ضعيف، فتتركز حرارة اللهب في نقطة واحدة من غشاء المطاط فترتفع حرارته بسرعة وينصهر وينفجر.',
+                            'لأن الهواء داخل البالون يتمدد بمقدار 100 ضعف في ثانية واحدة.',
+                            'لأن غشاء المطاط يتفاعل مع الأكسجين الخارجي فقط في غياب الماء.',
+                            'لأن الضغط الجوي خارج البالون يرتفع فجأة عند إشعال الشمعة.'
+                        ],
+                        correct: 0,
+                        explanation: 'الهواء عازل حراري ضعيف الامتصاص للحرارة مقارنة بالماء؛ لذا لا يستطيع سحب الطاقة الحرارية من غشاء البالون المطاطي، فتذوب نقطة التلامس مع اللهب وينفجر البالون فوراً.'
+                    },
+                    {
+                        skill: 'التحليل الجزيئي',
+                        topic: 'قوى التماسك عند سطح الماء',
+                        question: 'يُعد الماء أعلى السوائل اللافلزية في شدة التوتر السطحي. أيّ الملاحظات اليومية التالية تُعد تطبيقاً مباشراً لهذه الخاصية؟',
+                        options: [
+                            'تكوّر قطرات الندى الصباحية على أوراق النباتات في شكل كروي متماسك بدلاً من تسطحها وانتشارها.',
+                            'ذوبان السكر بسرعة أكبر عند تحريكه في الشاي الساخن.',
+                            'غليان الماء عند درجة حرارة أقل في قمم الجبال العالية.',
+                            'تكوّن الصدأ على الحديد عند تعرضه للرطوبة.'
+                        ],
+                        correct: 0,
+                        explanation: 'الشكل الكروي يمتلك أقل مساحة سطحية ممكنة لحجم معين؛ وبسبب قوة التوتر السطحي الناتجة عن الروابط الهيدروجينية، تسحب جزيئات السطح بعضها للداخل لتقليل مساحة السطح فتتكور القطرات.'
+                    },
+                    {
+                        skill: 'التقويم والاستنتاج',
+                        topic: 'فرضية الغازات المذابة في تأثير مبيمبا',
+                        context: 'يفترض بعض العلماء أن غلي الماء أو تسخينه يطرد جزءاً كبيراً من الغازات المذابة فيه (مثل O₂ و CO₂)، مما يغير من خصائصه الفيزيائية ويسرّع تجمده مقارنة بالماء البارد الغني بالغازات.',
+                        question: 'ما نقطة الضعف العلمية التي أشار إليها النص حول هذه الفرضية تحديداً؟',
+                        options: [
+                            'أن الماء الساخن يحتوي على غازات مذابة أكثر من الماء البارد.',
+                            'أنه رغم وجود تجارب تؤيدها، إلا أنه لا توجد حتى الآن حسابات نظرية متكاملة تحسم مقدار مساهمتها وتدعم الفرضية بالكامل.',
+                            'أن الغازات المذابة ترفع درجة تجمد الماء إلى +20°س.',
+                            'أن الغليان لا يؤثر مطلقاً في ذوبانية الغازات في الماء.'
+                        ],
+                        correct: 1,
+                        explanation: 'يؤكد النص العلمي أن هذه الفرضية مدعومة ببعض المشاهدات التجريبية، لكن لا تزال تفتقر إلى نموذج رياضي وحسابات نظرية دقيقة تحسم دورها مقارنة ببقية العوامل.'
+                    },
+                    {
+                        skill: 'التحليل المتكامل',
+                        topic: 'التقارب بين درجات التجمد والانصهار',
+                        question: 'نظرياً تتساوى نقطة انصهار الجليد ونقطة تجمد الماء عند 0°س تحت الضغط الجوي القياسي، ولكن عملياً قد نلاحظ اختلافاً بسيطاً بينهما. ما السبب الرئيس لهذا الاختلاف العملي؟',
+                        options: [
+                            'ظاهرة التبريد الفائق وحاجة الماء السائل إلى محفزات لتكوين الأنوية البلورية عند التجمد، بينما يبدأ الانصهار مباشرة دون الحاجة لمحفز.',
+                            'تغيّر التركيب الكيميائي للماء من H₂O إلى H₂O₂ أثناء التجمد.',
+                            'انعدام الروابط الهيدروجينية في الحالة السائلة تماماً.',
+                            'اختلاف كتلة الجزيء الواحد بين الحالة الصلبة والسائلة.'
+                        ],
+                        correct: 0,
+                        explanation: 'لأن التجمد يتطلب تجاوز حاجز تكوين النواة البلورية الأولى (التنوي)، قد يتأخر التجمد الفعلي قليلاً تحت الصفر (تبريد فائق)، بينما يبدأ انصهار الشبكة البلورية الجاهزة فور بلوغ 0°س.'
+                    },
+                    {
+                        skill: 'التطبيق العلمي',
+                        topic: 'تفسير تجربة القارورة والزيت والثلج',
+                        question: 'لو استبدلنا زيت الطهي في التجربة (2) بسائل آخر كثافته 1.2 جم/سم³ ولا يمتزج بالماء، فأين سيستقر مكعب الثلج (كثافته 0.92 جم/سم³) وماذا يحدث عند انصهاره؟',
+                        options: [
+                            'يطفو الماء في الأعلى والسائل الكثيف في الأسفل، ويطفو مكعب الثلج فوق سطح الماء؛ وعند انصهاره يختلط بالطبقة العلوية من الماء دون أن يغوص في السائل الكثيف.',
+                            'يغوص الثلج إلى قاع المخبار تحت السائل الكثيف.',
+                            'يستقر الثلج في منتصف السائل الكثيف ولا ينصهر أبداً.',
+                            'يطفو السائل الكثيف فوق الثلج والماء.'
+                        ],
+                        correct: 0,
+                        explanation: 'بترتيب الكثافات من الأقل للأعلى: الجليد (0.92) < الماء السائل (1.0) < السائل الجديد (1.2). لذا يستقر السائل الجديد في القاع، ويعلوه الماء، ويطفو الجليد فوق الماء، وعند انصهاره يبقى فوق السائل الكثيف.'
+                    },
+                    {
+                        skill: 'التقويم الشامل',
+                        topic: 'أهمية الماء لكوكب الأرض',
+                        question: 'بناءً على دراستك الشاملة لوحدة خصائص الماء، أيّ العبارات التالية تلخص بأسلوب علمي شمولي سرّ تفرّد الماء وجعله أساس الحياة والمناخ على كوكب الأرض؟',
+                        options: [
+                            'قطبية جزيء الماء وقدرته الفائقة على تكوين شبكة من الروابط الهيدروجينية، مما منحه سعة حرارية عالية، وتوتراً سطحياً مرتفعاً، وشذوذاً في الكثافة عند التجمد، وقدرة استثنائية على الإذابة.',
+                            'كون الماء مادة غير قطبية ذات روابط أيونية ضعيفة تتبخر وتتجمد عند درجات حرارة متقاربة جداً.',
+                            'انخفاض سعته الحرارية النوعية مما يسمح للمحيطات بتغيير درجة حرارتها 30 درجة يومياً.',
+                            'كونه المادة الوحيدة التي تزداد كثافتها باستمرار كلما انخفضت درجة حرارتها حتى الصفر المطلق.'
+                        ],
+                        correct: 0,
+                        explanation: 'جميع خصائص الماء الفريدة (السعة الحرارية العالية، ارتفاع درجتي الغليان والانصهار، تمدده عند التجمد، التوتر السطحي العالي، وكونه مذيباً عاماً) تنبع من تركيبه الجزيئي القطبي المنحني وقدرته على تكوين روابط هيدروجينية قوية.'
+                    }
+                ]
+            }
+        ];
+
+        // حالة التطبيق (State)
+        let appState = {
+            studentName: '',
+            progress: {} // { act1: { score: 8, total: 10, time: '03:20', completed: true }, ... }
+        };
+
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = []; // مصفوفة تخزن رقم الخيار الذي اختاره الطالب لكل سؤال (null إذا لم يجب)
+        let timerInterval = null;
+        let secondsElapsed = 0;
+
+        // تهيئة التطبيق عند التحميل
+        window.onload = function() {
+            loadStateFromStorage();
+            renderHomeTracks();
+            updateOverallProgress();
+            lucide.createIcons();
+        };
+
+        // تحميل البيانات المحفوظة من localStorage
+        function loadStateFromStorage() {
+            try {
+                const saved = localStorage.getItem('mawhiba_water_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState.studentName = parsed.studentName || '';
+                    appState.progress = parsed.progress || {};
+                    document.getElementById('student-name-input').value = appState.studentName;
+                }
+            } catch (e) {
+                console.error('Error loading state:', e);
+            }
+        }
+
+        // حفظ البيانات في localStorage
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem('mawhiba_water_state_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.error('Error saving state:', e);
+            }
+        }
+
+        // إظهار إشعار عائم أنيق
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // نسخ رقم جوال المشرف أ. محمد عمران
+        function copyPhone() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '0563264267';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ رقم المشرف أ. محمد عمران: 0563264267');
+        }
+
+        // حفظ اسم الطالب
+        function saveStudentName() {
+            const inputVal = document.getElementById('student-name-input').value.trim();
+            if (!inputVal) {
+                showToast('يرجى كتابة اسم الطالب أولاً');
+                return;
+            }
+            appState.studentName = inputVal;
+            saveStateToStorage();
+            showToast(`أهلاً بك يا ${inputVal}! تم حفظ اسمك للشهادة.`);
+        }
+
+        // تحديث مؤشر التقدم الكلي في الوحدة
+        function updateOverallProgress() {
+            const totalTracks = QUIZ_DATA.length;
+            let completedCount = 0;
+            QUIZ_DATA.forEach(track => {
+                if (appState.progress[track.id] && appState.progress[track.id].completed) {
+                    completedCount++;
+                }
+            });
+            const percent = Math.round((completedCount / totalTracks) * 100);
+            document.getElementById('overall-progress-text').textContent = `${percent}% (${completedCount} من ${totalTracks})`;
+            document.getElementById('overall-progress-bar').style.width = `${percent}%`;
+        }
+
+        // رسم بطاقات الأنشطة الأربعة في الصفحة الرئيسية
+        function renderHomeTracks() {
+            const grid = document.getElementById('tracks-grid');
+            grid.innerHTML = '';
+
+            QUIZ_DATA.forEach((track, idx) => {
+                const prog = appState.progress[track.id];
+                const isCompleted = prog && prog.completed;
+                const scoreText = isCompleted ? `${prog.score} / ${prog.total} (${Math.round((prog.score/prog.total)*100)}%)` : 'لم يُنجز بعد';
+                const progressWidth = isCompleted ? Math.round((prog.score / prog.total) * 100) : 0;
+                const isFinal = track.id === 'final';
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl shadow-md border ${isFinal ? 'border-amber-300 ring-2 ring-amber-400/20' : 'border-slate-200'} overflow-hidden card-hover flex flex-col justify-between`;
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="bg-gradient-to-l ${track.color} p-5 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm">
+                                    <i data-lucide="${track.icon}" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-extrabold bg-black/25 px-2.5 py-0.5 rounded-md">${track.badge}</span>
+                                    <h4 class="text-lg sm:text-xl font-black mt-1">${track.title}</h4>
+                                </div>
+                            </div>
+                            <span class="bg-white/20 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">
+                                ${track.questions.length} سؤالاً
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-4">
+                            <p class="text-sm text-slate-600 leading-relaxed font-medium">
+                                ${track.subtitle}
+                            </p>
+
+                            <!-- شريط حالة الإنجاز -->
+                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-2">
+                                <div class="flex items-center justify-between text-xs font-bold">
+                                    <span class="text-slate-500 flex items-center gap-1.5">
+                                        <i data-lucide="${isCompleted ? 'check-circle-2' : 'circle-dashed'}" class="w-4 h-4 ${isCompleted ? 'text-emerald-600' : 'text-slate-400'}"></i>
+                                        <span>حالة الإنجاز والدرجة:</span>
+                                    </span>
+                                    <span class="${isCompleted ? 'text-emerald-700 font-extrabold' : 'text-slate-500'}">${scoreText}</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-gradient-to-l ${track.color} h-2 rounded-full transition-all duration-500" style="width: ${progressWidth}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-1 flex items-center gap-3">
+                        <button onclick="startQuiz('${track.id}')" class="w-full py-3 px-5 rounded-xl font-extrabold text-white bg-gradient-to-l ${track.color} hover:opacity-95 transition shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="${isCompleted ? 'rotate-cw' : 'play'}" class="w-4 h-4"></i>
+                            <span>${isCompleted ? 'إعادة التدريب والاختبار' : 'ابدأ الاختبار التفاعلي'}</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // إعادة ضبط التقدم بدون استخدام confirm المزعج (باستخدام نقرتين للتأكيد)
+        let resetConfirmPending = false;
+        function confirmResetProgress() {
+            if (!resetConfirmPending) {
+                resetConfirmPending = true;
+                showToast('اضغط مرة أخرى خلال 3 ثوانٍ لتأكيد مسح جميع الدرجات');
+                setTimeout(() => { resetConfirmPending = false; }, 3000);
+                return;
+            }
+            appState.progress = {};
+            saveStateToStorage();
+            renderHomeTracks();
+            updateOverallProgress();
+            resetConfirmPending = false;
+            showToast('تمت إعادة ضبط سجل الإنجاز بنجاح');
+        }
+
+        // بدء الاختبار
+        function startQuiz(trackId) {
+            // حفظ الاسم تلقائياً إذا كتبه الطالب ولم يضغط حفظ
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            if (nameInput) {
+                appState.studentName = nameInput;
+                saveStateToStorage();
+            }
+
+            currentQuiz = QUIZ_DATA.find(t => t.id === trackId);
+            if (!currentQuiz) return;
+
+            currentQuestionIndex = 0;
+            userAnswers = new Array(currentQuiz.questions.length).fill(null);
+            secondsElapsed = 0;
+
+            // إظهار واجهة الاختبار وإخفاء البقية
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+
+            // تعبئة بيانات الترويسة
+            document.getElementById('quiz-badge-track').textContent = currentQuiz.badge;
+            document.getElementById('quiz-title').textContent = currentQuiz.title;
+            document.getElementById('total-q-num').textContent = currentQuiz.questions.length;
+
+            // تشغيل المؤقت
+            startTimer();
+            renderQuestionDots();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // المؤقت الزمني
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+            const secs = String(secondsElapsed % 60).padStart(2, '0');
+            document.getElementById('quiz-timer').textContent = `${mins}:${secs}`;
+        }
+
+        // رسم دوائر التنقل السريع بين الأسئلة
+        function renderQuestionDots() {
+            const container = document.getElementById('question-dots');
+            container.innerHTML = '';
+            currentQuiz.questions.forEach((_, idx) => {
+                const ans = userAnswers[idx];
+                const isCorrect = ans !== null && ans === currentQuiz.questions[idx].correct;
+                const isCurrent = idx === currentQuestionIndex;
+
+                let btnClass = 'w-8 h-8 rounded-lg text-xs font-extrabold transition flex items-center justify-center border ';
+                if (isCurrent) {
+                    btnClass += 'ring-2 ring-indigo-500 border-indigo-600 bg-indigo-50 text-indigo-900 scale-105';
+                } else if (ans === null) {
+                    btnClass += 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200';
+                } else if (isCorrect) {
+                    btnClass += 'bg-emerald-500 border-emerald-600 text-white';
+                } else {
+                    btnClass += 'bg-rose-500 border-rose-600 text-white';
+                }
+
+                const btn = document.createElement('button');
+                btn.className = btnClass;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    currentQuestionIndex = idx;
+                    renderCurrentQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // عرض السؤال الحالي وخياراته والتغذية الراجعة إن وجدت
+        function renderCurrentQuestion() {
+            const q = currentQuiz.questions[currentQuestionIndex];
+            const total = currentQuiz.questions.length;
+            const selectedAns = userAnswers[currentQuestionIndex];
+            const isAnswered = selectedAns !== null;
+
+            // تحديث العدادات وشريط التقدم
+            document.getElementById('current-q-num').textContent = currentQuestionIndex + 1;
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const percent = Math.round((answeredCount / total) * 100);
+            document.getElementById('quiz-progress-percent').textContent = `${percent}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // شارة المهارة والموضوع
+            document.getElementById('question-skill-badge').textContent = q.skill;
+            document.getElementById('question-topic-tag').textContent = q.topic;
+
+            // السياق التجريبي أو البياني إن وجد
+            const contextBox = document.getElementById('question-context-box');
+            if (q.context) {
+                contextBox.textContent = q.context;
+                contextBox.classList.remove('hidden');
+            } else {
+                contextBox.classList.add('hidden');
+            }
+
+            // نص السؤال
+            document.getElementById('question-text').textContent = q.question;
+
+            // الخيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['أ', 'ب', 'ج', 'د'];
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                let baseClass = 'w-full text-right p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-start gap-4 font-bold text-sm sm:text-base ';
+                let letterBadgeClass = 'w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 mt-0.5 ';
+
+                if (!isAnswered) {
+                    baseClass += 'bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 text-slate-800 cursor-pointer';
+                    letterBadgeClass += 'bg-slate-100 text-slate-700';
+                } else {
+                    btn.disabled = true;
+                    if (optIdx === q.correct) {
+                        baseClass += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm';
+                        letterBadgeClass += 'bg-emerald-600 text-white';
+                    } else if (optIdx === selectedAns && selectedAns !== q.correct) {
+                        baseClass += 'bg-rose-50 border-rose-500 text-rose-950';
+                        letterBadgeClass += 'bg-rose-600 text-white';
+                    } else {
+                        baseClass += 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+                        letterBadgeClass += 'bg-slate-200 text-slate-500';
+                    }
+                }
+
+                btn.className = baseClass;
+                btn.innerHTML = `
+                    <span class="${letterBadgeClass}">${letters[optIdx]}</span>
+                    <span class="leading-relaxed flex-grow">${optText}</span>
+                    ${isAnswered && optIdx === q.correct ? '<i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600 shrink-0"></i>' : ''}
+                    ${isAnswered && optIdx === selectedAns && selectedAns !== q.correct ? '<i data-lucide="x-circle" class="w-6 h-6 text-rose-600 shrink-0"></i>' : ''}
+                `;
+
+                if (!isAnswered) {
+                    btn.onclick = () => handleSelectOption(optIdx);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // التغذية الراجعة الفورية الذكية
+            const feedbackBox = document.getElementById('smart-feedback-box');
+            if (isAnswered) {
+                const isCorrect = selectedAns === q.correct;
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+                
+                const iconWrapper = document.getElementById('feedback-icon-wrapper');
+                const feedbackIcon = document.getElementById('feedback-icon');
+                const feedbackTitle = document.getElementById('feedback-title');
+
+                if (isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-50/90', 'border-emerald-400', 'text-emerald-950');
+                    iconWrapper.className = 'p-2.5 rounded-xl bg-emerald-600 text-white shrink-0';
+                    feedbackIcon.setAttribute('data-lucide', 'check-circle-2');
+                    feedbackTitle.textContent = 'تحليل دقيق وإجابة صحيحة! أحسنت يا مبدع موهبة';
+                } else {
+                    feedbackBox.classList.add('bg-rose-50/90', 'border-rose-400', 'text-rose-950');
+                    iconWrapper.className = 'p-2.5 rounded-xl bg-rose-600 text-white shrink-0';
+                    feedbackIcon.setAttribute('data-lucide', 'lightbulb');
+                    feedbackTitle.textContent = `إجابة غير دقيقة — الإجابة الصحيحة هي الخيار (${letters[q.correct]})`;
+                }
+                document.getElementById('feedback-explanation').textContent = q.explanation;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // تحديث حالة أزرار التنقل
+            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtn = document.getElementById('finish-btn');
+
+            if (currentQuestionIndex === total - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+
+            renderQuestionDots();
+            lucide.createIcons();
+        }
+
+        // عند اختيار الطالب لإجابة
+        function handleSelectOption(optIdx) {
+            userAnswers[currentQuestionIndex] = optIdx;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuiz.questions.length - 1) {
+                currentQuestionIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        // الخروج من الاختبار للرئيسية
+        function exitQuiz() {
+            clearInterval(timerInterval);
+            goHome();
+        }
+
+        function goHome() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            renderHomeTracks();
+            updateOverallProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // إنهاء الاختبار وحساب النتائج والتحليل
+        function finishQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                showToast(`تنبيه: لا يزال لديك (${unanswered}) سؤال لم تُجب عليه. يمكنك مراجعتها من الأرقام أعلاه.`);
+                // الانتقال لأول سؤال غير مجاب
+                const firstUnanswered = userAnswers.findIndex(a => a === null);
+                if (firstUnanswered !== -1) {
+                    currentQuestionIndex = firstUnanswered;
+                    renderCurrentQuestion();
+                }
+                return;
+            }
+
+            clearInterval(timerInterval);
+
+            // حساب الدرجة
+            let score = 0;
+            const total = currentQuiz.questions.length;
+            const skillStats = {}; // { 'التحليل العلمي': { correct: 0, total: 0 } }
+
+            currentQuiz.questions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correct;
+                if (isCorrect) score++;
+
+                // تجميع إحصائيات المهارات العليا
+                const skillCategory = q.skill;
+                if (!skillStats[skillCategory]) {
+                    skillStats[skillCategory] = { correct: 0, total: 0 };
+                }
+                skillStats[skillCategory].total++;
+                if (isCorrect) skillStats[skillCategory].correct++;
+            });
+
+            const percentage = Math.round((score / total) * 100);
+            const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+            const secs = String(secondsElapsed % 60).padStart(2, '0');
+            const timeFormatted = `${mins}:${secs}`;
+
+            // حفظ النتيجة في localStorage (الاحتفاظ بأعلى درجة أو آخر درجة)
+            appState.progress[currentQuiz.id] = {
+                score: score,
+                total: total,
+                time: timeFormatted,
+                completed: true
+            };
+            saveStateToStorage();
+
+            // تحديد التقدير
+            let rankTitle = '';
+            let gradeLabel = '';
+            if (percentage >= 90) {
+                rankTitle = 'عبقري موهبة المتميز! 🌟';
+                gradeLabel = 'ممتاز مرتفع';
+            } else if (percentage >= 80) {
+                rankTitle = 'مفكر علمي مبدع! 🚀';
+                gradeLabel = 'ممتاز';
+            } else if (percentage >= 70) {
+                rankTitle = 'باحث مجتهد ومتقدم! 💡';
+                gradeLabel = 'جيد جداً';
+            } else {
+                rankTitle = 'بداية طموحة — راجع التفسيرات وحاول مجدداً! 📚';
+                gradeLabel = 'يحتاج مراجعة';
+            }
+
+            // تعبئة شاشة النتائج
+            document.getElementById('result-rank-title').textContent = rankTitle;
+            document.getElementById('result-track-name').textContent = `${currentQuiz.badge}: ${currentQuiz.title}`;
+            document.getElementById('result-score-fraction').textContent = `${score} / ${total}`;
+            document.getElementById('result-percentage').textContent = `${percentage}%`;
+            document.getElementById('result-time-spent').textContent = timeFormatted;
+            document.getElementById('result-grade-label').textContent = gradeLabel;
+
+            // عرض تحليل المهارات
+            const skillsContainer = document.getElementById('skills-breakdown-container');
+            skillsContainer.innerHTML = '';
+            Object.entries(skillStats).forEach(([skillName, data]) => {
+                const skPercent = Math.round((data.correct / data.total) * 100);
+                const barColor = skPercent >= 80 ? 'bg-emerald-500' : (skPercent >= 60 ? 'bg-amber-500' : 'bg-rose-500');
+                const card = document.createElement('div');
+                card.className = 'bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold text-slate-700">${skillName}</span>
+                        <span class="text-xs font-black text-indigo-700">${data.correct}/${data.total} (${skPercent}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div class="${barColor} h-2 rounded-full" style="width: ${skPercent}%"></div>
+                    </div>
+                `;
+                skillsContainer.appendChild(card);
+            });
+
+            // عرض مراجعة جميع الأسئلة
+            const reviewList = document.getElementById('review-questions-list');
+            reviewList.innerHTML = '';
+            const letters = ['أ', 'ب', 'ج', 'د'];
+
+            currentQuiz.questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.correct;
+
+                const item = document.createElement('div');
+                item.className = `p-5 rounded-2xl border-2 ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-3`;
+                item.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                            السؤال ${idx + 1} • ${isCorrect ? 'إجابة صحيحة' : 'إجابة خاطئة'}
+                        </span>
+                        <span class="text-xs font-bold text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">${q.skill}</span>
+                    </div>
+                    <p class="font-extrabold text-slate-900 text-sm sm:text-base">${q.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-white border ${isCorrect ? 'border-emerald-300 text-emerald-900' : 'border-rose-300 text-rose-900'} font-bold">
+                            <span class="opacity-75">إجابتك:</span> (${letters[uAns]}) ${q.options[uAns]}
+                        </div>
+                        ${!isCorrect ? `
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-950 font-bold">
+                            <span class="opacity-75">الإجابة الصحيحة:</span> (${letters[q.correct]}) ${q.options[q.correct]}
+                        </div>` : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-700 bg-white/80 p-3.5 rounded-xl border border-slate-200 leading-relaxed">
+                        <strong class="text-indigo-900">التفسير العلمي:</strong> ${q.explanation}
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+
+            // التبديل لشاشة النتائج
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('results-view').classList.remove('hidden');
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function retryCurrentQuiz() {
+            if (currentQuiz) {
+                startQuiz(currentQuiz.id);
+            }
+        }
+
+        // فتح نافذة شهادة الإنجاز
+        function openCertificateModal() {
+            const prog = appState.progress[currentQuiz.id];
+            if (!prog) return;
+
+            const studentName = appState.studentName || document.getElementById('student-name-input').value.trim() || 'طالب موهبة المتميز';
+            const percentage = Math.round((prog.score / prog.total) * 100);
+            const today = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            document.getElementById('cert-student-name').textContent = studentName;
+            document.getElementById('cert-track-title').textContent = `${currentQuiz.badge} - ${currentQuiz.title}`;
+            document.getElementById('cert-score').textContent = `${prog.score} / ${prog.total}`;
+            document.getElementById('cert-percent').textContent = `${percentage}%`;
+            document.getElementById('cert-date').textContent = today;
+
+            const modal = document.getElementById('certificate-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCertificateModal() {
+            const modal = document.getElementById('certificate-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
